@@ -3,7 +3,7 @@ import { test, after, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadApi } from './load-api.mjs';
 
-const { stats, comments, track, insights, health } = await loadApi('api-test');
+const { stats, comments, track, insights, health, admin } = await loadApi('api-test');
 const originalFetch = globalThis.fetch;
 const saved = { url: process.env.BACKEND_URL, key: process.env.BACKEND_API_KEY };
 after(() => {
@@ -19,6 +19,28 @@ beforeEach(() => {
 });
 
 const SITE = 'https://portfolio.test';
+
+test('admin rejects anonymous requests, wrong passwords and cross-origin logins', async () => {
+  assert.equal((await admin.GET(new Request(`${SITE}/api/admin`))).status, 401);
+  assert.equal((await admin.POST(post('/api/admin', { email: 'tanmaysinghx@gmail.com', password: 'wrong' }))).status, 401);
+  assert.equal((await admin.POST(post('/api/admin', {}, { origin: 'https://other.test' }))).status, 403);
+  delete process.env.BACKEND_API_KEY;
+  assert.equal((await admin.POST(post('/api/admin', {}))).status, 503);
+});
+
+test('admin validates signed sessions and clears them on logout', async () => {
+  const { createHmac } = await import('node:crypto');
+  const session = `${Math.floor(Date.now() / 1000) + 3600}.${'a'.repeat(32)}`;
+  const signature = createHmac('sha256', 'test-key').update(`admin-session:${session}`).digest('hex');
+  globalThis.fetch = async () => envelope({ site: { pageViews: 1, visitors: 1, postViews: 0, likes: 0, shares: 0, comments: 0, timeOnSiteSeconds: 0, readingSeconds: 0, avgVisitSeconds: 0 }, posts: [], readerThresholdSeconds: 30, generatedAt: new Date().toISOString() });
+  const response = await admin.GET(new Request(`${SITE}/api/admin`, { headers: { cookie: `selfie_admin=${session}.${signature}` } }));
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('cache-control'), 'private, no-store');
+  assert.equal(response.headers.has('cdn-cache-control'), false);
+  assert.equal((await admin.GET(new Request(`${SITE}/api/admin`, { headers: { cookie: `selfie_admin=${session}.${'0'.repeat(64)}` } }))).status, 401);
+  const logout = await admin.POST(post('/api/admin', { action: 'logout' }));
+  assert.match(logout.headers.get('set-cookie'), /Max-Age=0; Secure/);
+});
 const counts = { views: 4, likes: 2, shares: 1, comments: 3 };
 const envelope = (data, status = 200) => Response.json({ data, meta: { requestId: 'r' } }, { status });
 const failure = (status, code, headers = {}) => Response.json({ error: { code, message: 'x', requestId: 'r' } }, { status, headers });

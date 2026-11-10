@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">Dinner is ready. The pickup isn't.</title><desc id="desc">A takeaway bag, a clock and a delivery scooter represent the timing gap between food preparation and pickup.</desc>
+<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#e5ddcf"/></pattern></defs>
+<rect width="1200" height="630" fill="#f5f1ea"/><rect width="1200" height="630" fill="url(#grid)"/>
+<g fill="#1a1816" font-family="Arial, sans-serif"><text x="64" y="66" font-size="17" letter-spacing="3">SYSTEM DESIGN / FOOD DELIVERY</text><text x="64" y="143" font-size="55" font-weight="700">Dinner is ready.</text><text x="64" y="207" font-size="55" font-weight="700">The pickup isn't.</text></g>
+<path d="M275 393H927" stroke="#c7bdad" stroke-width="4" stroke-dasharray="10 12"/>
+<circle cx="265" cy="393" r="113" fill="#e8dfd0"/>
+<path d="M209 350H321L333 461H197Z" fill="#a44224"/><path d="M239 353V332Q265 305 291 332V353" fill="none" stroke="#1a1816" stroke-width="6"/><path d="M241 397H289M241 416H278" stroke="#f5f1ea" stroke-width="5"/>
+<circle cx="600" cy="393" r="74" fill="#f5f1ea" stroke="#1a1816" stroke-width="5"/><path d="M600 342V393L635 412" fill="none" stroke="#a44224" stroke-width="7" stroke-linecap="round"/><circle cx="600" cy="393" r="6" fill="#1a1816"/>
+<circle cx="935" cy="393" r="113" fill="#e0e8e7"/>
+<g stroke="#1a1816" stroke-width="6" fill="none"><circle cx="878" cy="440" r="25"/><circle cx="1000" cy="440" r="25"/><path d="M878 440L902 396H954L980 440H917L890 409M1000 440L973 362H949"/></g><rect x="868" y="363" width="55" height="34" rx="5" fill="#1767b0"/><path d="M915 389H950" stroke="#1a1816" stroke-width="8"/>
+<g fill="#1a1816" font-family="Arial, sans-serif" text-anchor="middle" font-size="20"><text x="265" y="541">KITCHEN CLOCK</text><text x="600" y="541">THE TIMING GAP</text><text x="935" y="541">DELIVERY CLOCK</text></g>
+</svg>

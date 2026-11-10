@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" role="img" aria-labelledby="title desc">
+<title id="title">Close on a map. Farther by road.</title><desc id="desc">A rider waits at the north entrance. The car on the south carriageway must follow the road around the divider to reach the rider. Schematic, not to scale.</desc>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#a44224" stroke-width="2"/></marker></defs>
+<rect width="960" height="620" rx="18" fill="#f5f1ea"/>
+<g font-family="Arial, sans-serif" fill="#1a1816"><text x="42" y="53" font-size="30" font-weight="700">Close on a map. Farther by road.</text><text x="42" y="87" font-size="18" fill="#6b635a">Illustrative street layout / not to scale</text></g>
+<g fill="#e7dfd1" stroke="#c7bdad" stroke-width="2"><rect x="70" y="124" width="230" height="93" rx="8"/><rect x="370" y="124" width="230" height="93" rx="8"/><rect x="670" y="124" width="210" height="93" rx="8"/></g>
+<rect x="35" y="264" width="890" height="230" rx="65" fill="#e1dacb"/><path d="M75 379H885" stroke="#f5f1ea" stroke-width="3" stroke-dasharray="14 12"/>
+<rect x="170" y="366" width="570" height="26" rx="13" fill="#6b635a"/>
+<path d="M470 443H807Q864 443 864 379Q864 312 807 312H470" fill="none" stroke="#a44224" stroke-width="6" marker-end="url(#a)"/>
+<path d="M435 428V273" stroke="#1767b0" stroke-width="3" stroke-dasharray="6 7"/>
+<circle cx="435" cy="248" r="40" fill="#1767b0" opacity=".12"/><circle cx="435" cy="248" r="12" fill="#1767b0" stroke="#f5f1ea" stroke-width="3"/>
+<rect x="396" y="426" width="72" height="34" rx="10" fill="#1a1816"/><rect x="417" y="431" width="27" height="24" rx="4" fill="#f5f1ea"/>
+<g font-family="Arial, sans-serif" fill="#1a1816" font-size="20"><text x="403" y="177">North entrance</text><text x="490" y="255" fill="#1767b0">Rider / confirmed pickup</text><text x="183" y="351">Road divider</text><text x="270" y="449">Driver</text><text x="540" y="477" fill="#a44224">Legal driving route</text><text x="42" y="548" font-size="23" font-weight="700">A short straight line can hide a long detour.</text><text x="42" y="582" font-size="18" fill="#6b635a">Route to the correct curb, with turn restrictions and stopping rules.</text></g>
+</svg>

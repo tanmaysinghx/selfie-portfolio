@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">So close. Still five minutes away.</title><desc id="desc">Editorial street illustration showing a rider and driver separated by a road divider and a long route around it.</desc>
+<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#e5ddcf" stroke-width="1"/></pattern><marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0 0L7 3L0 6" fill="none" stroke="#a44224" stroke-width="2"/></marker></defs>
+<rect width="1200" height="630" fill="#f5f1ea"/><rect width="1200" height="630" fill="url(#grid)"/>
+<g font-family="Arial, sans-serif" fill="#1a1816"><text x="64" y="65" font-size="17" letter-spacing="3">SYSTEM DESIGN / REAL WORLD</text><text x="64" y="139" font-size="54" font-weight="700">So close.</text><text x="64" y="202" font-size="54" font-weight="700">Still five minutes away.</text></g>
+<rect x="65" y="304" width="1070" height="217" rx="60" fill="#e1dacb"/><path d="M100 412H1100" stroke="#f5f1ea" stroke-width="4" stroke-dasharray="15 14"/>
+<rect x="230" y="399" width="680" height="26" rx="13" fill="#6b635a"/>
+<path d="M590 470H1020Q1080 470 1080 412Q1080 350 1020 350H590" fill="none" stroke="#a44224" stroke-width="7" stroke-dasharray="12 8" marker-end="url(#arrow)"/>
+<circle cx="560" cy="285" r="48" fill="#1767b0" opacity=".12"/><circle cx="560" cy="285" r="14" fill="#1767b0" stroke="#f5f1ea" stroke-width="5"/>
+<path d="M560 309V384" stroke="#1767b0" stroke-width="3" stroke-dasharray="5 6"/>
+<rect x="500" y="451" width="77" height="38" rx="12" fill="#1a1816"/><rect x="521" y="456" width="29" height="28" rx="5" fill="#f5f1ea"/><path d="M512 449V444M512 491V496M564 449V444M564 491V496" stroke="#1a1816" stroke-width="7"/>
+<g font-family="Arial, sans-serif" font-size="21" fill="#1a1816"><text x="627" y="291">YOU</text><text x="246" y="478">YOUR DRIVER</text><text x="65" y="581" font-size="23">The last few metres are a systems problem.</text></g>
+</svg>

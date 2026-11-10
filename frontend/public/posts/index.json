@@ -1,5 +1,57 @@
 [
   {
+    "slug": "food-ready-driver-isnt",
+    "title": "Your Food Is Ready. Your Delivery Partner Isn't.",
+    "description": "A 15-minute meal becomes a 45-minute delivery. The system design behind kitchen predictions, dispatch timing, and the promise on your food delivery app.",
+    "date": "2026-11-11",
+    "tags": [
+      "system-design",
+      "food-delivery",
+      "zomato",
+      "product-engineering"
+    ],
+    "cover": "/posts/food-ready-driver-isnt/cover.svg",
+    "coverAlt": "A ready takeaway bag and a delivery scooter separated by a clock, illustrating a missed pickup timing",
+    "featured": false,
+    "draft": false,
+    "readingMinutes": 3
+  },
+  {
+    "slug": "live-delivery-tracking-kafka",
+    "title": "Behind the Moving Dot: Live Delivery Tracking with Kafka",
+    "description": "How would you build Swiggy- or Zomato-style live tracking? Follow a GPS ping through Kafka, ordered processing, a location cache, and WebSockets—and see what happens when the network fails.",
+    "date": "2026-11-11",
+    "tags": [
+      "system-design",
+      "kafka",
+      "distributed-systems",
+      "food-delivery",
+      "real-time"
+    ],
+    "cover": "/posts/live-delivery-tracking-kafka/cover.svg",
+    "coverAlt": "A GPS location travels through three Kafka partitions to a customer's tracking screen",
+    "featured": true,
+    "draft": false,
+    "readingMinutes": 8
+  },
+  {
+    "slug": "uber-across-the-street",
+    "title": "Why Your Uber Driver Is Across the Street",
+    "description": "The pin looks right. The pickup goes wrong. How GPS uncertainty, stale updates, and road geometry turn a simple ride into a system design problem.",
+    "date": "2026-11-11",
+    "tags": [
+      "system-design",
+      "geospatial",
+      "uber",
+      "product-engineering"
+    ],
+    "cover": "/posts/uber-across-the-street/cover.svg",
+    "coverAlt": "A rider and a car on opposite sides of a divided street, connected by a long route around the block",
+    "featured": false,
+    "draft": false,
+    "readingMinutes": 3
+  },
+  {
     "slug": "cache-stampede-thundering-herd",
     "title": "One cache miss, a million queries",
     "description": "How a single expiring cache key can take down your database. The thundering herd explained, with real outages and seven fixes from request coalescing to probabilistic early expiry.",

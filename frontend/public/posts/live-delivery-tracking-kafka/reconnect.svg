@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-labelledby="title desc">
+<title id="title">The network disappears. The truth should not.</title><desc id="desc">Three stages show a confirmed GPS observation, a signal gap in a tunnel with an explicitly stale position, and a fresh location after reconnecting. The route through the gap is unknown.</desc>
+<rect width="960" height="560" rx="18" fill="#f5f1ea"/>
+<g font-family="Arial, sans-serif" fill="#1a1816"><text x="40" y="57" font-size="30" font-weight="700">The network disappears.</text><text x="40" y="96" font-size="30" font-weight="700">The truth should not.</text><text x="40" y="133" font-size="18" fill="#6b635a">Illustrative outage: no GPS updates reach the server inside the tunnel.</text></g>
+<rect x="330" y="190" width="300" height="190" rx="85" fill="#e1dacb"/><path d="M363 350V282Q480 154 597 282V350" fill="none" stroke="#6b635a" stroke-width="9"/>
+<path d="M90 325H320M640 325H870" stroke="#1767b0" stroke-width="6"/><path d="M320 325H640" stroke="#6b635a" stroke-width="5" stroke-dasharray="8 12"/>
+<circle cx="180" cy="325" r="16" fill="#1767b0" stroke="#f5f1ea" stroke-width="5"/><circle cx="780" cy="325" r="16" fill="#1767b0" stroke="#f5f1ea" stroke-width="5"/>
+<g font-family="Arial, sans-serif" text-anchor="middle"><text x="180" y="243" font-size="22" fill="#1a1816">1. Confirmed</text><text x="480" y="270" font-size="22" fill="#1a1816">2. Signal lost</text><text x="780" y="243" font-size="22" fill="#1a1816">3. Fresh fix</text><text x="180" y="420" font-size="19" fill="#1767b0">Show observation</text><text x="480" y="420" font-size="19" fill="#a44224">Show age, not invented motion</text><text x="780" y="420" font-size="19" fill="#1767b0">Resume from latest</text></g>
+<rect x="80" y="461" width="800" height="56" rx="12" fill="#1a1816"/><text x="480" y="496" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#f5f1ea">A smooth animation is not evidence of a fresh location.</text>
+</svg>

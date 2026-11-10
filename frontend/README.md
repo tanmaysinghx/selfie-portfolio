@@ -16,6 +16,14 @@ API requests are forwarded through a local gateway to `BACKEND_URL` (configured 
 
 The backend URL defaults to `https://selfie.tanmaysinghx.com/` in `api/_lib/backend.ts`, including on Vercel. `BACKEND_URL` is an optional environment override. Configure the secret `BACKEND_API_KEY` in Vercel's environment variables and redeploy to apply changes. The health endpoint's `env.BACKEND_URL` field reports whether an environment override is present; `false` is normal when using the code default.
 
+## Private analytics
+
+Open `/admin` directly; no public navigation link is added. The fixed administrator login is checked server-side against a password hash in `api/admin.ts`. An HttpOnly, SameSite cookie grants an eight-hour session. `BACKEND_API_KEY` signs sessions and authenticates backend requests; it must match the deployed backend's `SERVICE_API_KEY`. Configure it in Vercel's Production environment and in local `.env.local`. Never commit the key.
+
+The dashboard shows lifetime site totals, post views, engaged readers, engagement actions, and a searchable, sortable post table. It does not invent daily history. Admin visits are excluded from client analytics. Stats errors are shown explicitly; use `/api/health` to distinguish `not_configured` (missing key) from `unauthorized` (wrong key).
+
+Run `npm run test:api` for gateway/session tests and `node frontend/node_modules/typescript/bin/tsc -p tsconfig.json` from the repository root for API type checking.
+
 ## Code scaffolding
 
 Angular CLI includes powerful code scaffolding tools. To generate a new component, run:

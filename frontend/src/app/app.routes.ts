@@ -3,6 +3,11 @@ import { HomeComponent } from './features/home/home.component';
 
 export const routes: Routes = [
   {
+    path: 'admin',
+    title: 'Analytics · Tanmay Singh',
+    loadComponent: () => import('./features/admin/admin.component').then(m => m.AdminComponent)
+  },
+  {
     path: '',
     title: 'Tanmay Singh',
     component: HomeComponent

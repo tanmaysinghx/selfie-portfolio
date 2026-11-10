@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
+<title id="title">Who waits at the counter?</title><desc id="desc">Food is ready at minute 18 in all three examples. A partner arriving at minute 10 waits eight minutes. Arrival at minute 18 aligns. Arrival at minute 26 leaves the food waiting eight minutes.</desc>
+<rect width="960" height="600" rx="18" fill="#f5f1ea"/>
+<g font-family="Arial, sans-serif" fill="#1a1816"><text x="40" y="55" font-size="30" font-weight="700">Who waits at the counter?</text><text x="40" y="88" font-size="18" fill="#6b635a">Same meal. Three arrival times. Illustrative minutes from acceptance.</text></g>
+<g stroke="#e1dacb" stroke-width="2"><path d="M240 145V470M440 145V470M600 145V470M760 145V470M840 145V470"/></g>
+<path d="M600 145V470" stroke="#a44224" stroke-width="2" stroke-dasharray="6 5"/>
+<g font-family="Arial, sans-serif" font-size="18" fill="#6b635a" text-anchor="middle"><text x="240" y="129">0</text><text x="440" y="129">10</text><text x="600" y="129">18</text><text x="760" y="129">26</text><text x="840" y="129">30 min</text></g>
+<g stroke="#c7bdad" stroke-width="8" stroke-linecap="round"><path d="M240 207H840M240 317H840M240 427H840"/></g>
+<path d="M440 207H600" stroke="#1767b0" stroke-width="16"/><path d="M600 427H760" stroke="#a44224" stroke-width="16"/>
+<g fill="#1767b0" stroke="#f5f1ea" stroke-width="3"><circle cx="440" cy="207" r="12"/><circle cx="600" cy="317" r="12"/><circle cx="760" cy="427" r="12"/></g>
+<g font-family="Arial, sans-serif" fill="#1a1816" font-size="21"><text x="40" y="213">Too early</text><text x="40" y="323">Aligned</text><text x="40" y="433">Too late</text><text x="450" y="247" font-size="18" fill="#1767b0">Partner waits 8 min</text><text x="620" y="357" font-size="18">Ready for handoff</text><text x="610" y="467" font-size="18" fill="#a44224">Food waits 8 min</text></g>
+<circle cx="53" cy="523" r="8" fill="#1767b0"/><text x="72" y="530" font-family="Arial, sans-serif" font-size="18" fill="#1a1816">Partner arrival</text><path d="M290 511V534" stroke="#a44224" stroke-width="2" stroke-dasharray="5 3"/><text x="308" y="530" font-family="Arial, sans-serif" font-size="18" fill="#1a1816">Food ready at minute 18</text><text x="40" y="573" font-family="Arial, sans-serif" font-size="17" fill="#6b635a">Pickup begins when both are ready. Handoff time is additional.</text>
+</svg>

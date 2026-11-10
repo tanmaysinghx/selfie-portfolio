@@ -61,6 +61,7 @@ export class AnalyticsService {
     const path = url.split(/[?#]/)[0] || '/';
     if (path === this.path) return; // fragment or query change on the same page
     this.flush(false);
+    if (path === '/admin' || path.startsWith('/admin/')) { this.path = ''; return; }
     this.path = path;
     this.lastActivity = Date.now(); // arriving on a page counts as activity
     this.send({ type: 'pageview', path }, false);
