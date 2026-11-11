@@ -34,55 +34,82 @@ const HEADER_OFFSET = 88;
 
     <main class="w-full">
       <!-- Not found -->
-      <section *ngIf="notFound()" class="container py-24">
-        <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-muted m-0">404</p>
-        <h1 class="text-[clamp(32px,4vw,56px)] font-medium tracking-[-0.02em] mt-3 mb-6">That post doesn't exist (yet).</h1>
-        <a routerLink="/blog" class="inline-link"><span aria-hidden="true">←</span><span>All posts</span></a>
+      <section *ngIf="notFound()" class="container article-shell missing-post" aria-labelledby="missing-post-title">
+        <div class="missing-intro">
+          <div>
+            <p class="post-eyebrow">404 · A little off the beaten path</p>
+            <h1 id="missing-post-title" class="post-title">That post isn't here.</h1>
+            <p class="post-description">The link may be out of date, or there may be a typo in the address. There’s still plenty to explore on the workbench.</p>
+            <div class="flex flex-wrap items-center gap-6 mt-7">
+              <a routerLink="/blog" class="primary-cta"><span aria-hidden="true">←</span> Browse the blog</a>
+              <a routerLink="/" class="inline-link">Back home <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <span class="missing-number" aria-hidden="true">404</span>
+        </div>
+        <div *ngIf="suggested().length" class="missing-suggestions">
+          <h2 class="post-section-title">A few recent reads</h2>
+          <div class="related-posts">
+            <a *ngFor="let post of suggested()" [routerLink]="['/blog', post.slug]" class="related-card">
+              <div class="related-cover" *ngIf="post.cover">
+                <img [src]="post.cover" [alt]="post.coverAlt" loading="lazy" />
+              </div>
+              <span class="related-meta">{{ post.date | date: 'mediumDate' }} · {{ post.readingMinutes }} min read</span>
+              <span class="related-title">{{ post.title }}</span>
+              <span class="related-action">Read article <span aria-hidden="true">↗</span></span>
+            </a>
+          </div>
+        </div>
       </section>
 
       <article *ngIf="!notFound()" class="pb-20">
         <!-- Post header -->
-        <header class="container article-shell post-header">
+        <header *ngIf="meta() as post" class="container article-shell post-header">
           <div class="post-heading">
-            <a routerLink="/blog" class="post-back-link"><span aria-hidden="true">←</span><span>All posts</span></a>
+            <a routerLink="/blog" class="post-back-link"><span aria-hidden="true">←</span><span>Back to the blog</span></a>
             <h1 class="post-title">
-              {{ meta()?.title }}
+              {{ post.title }}
             </h1>
-            <p *ngIf="meta()?.description" class="post-description">
-              {{ meta()?.description }}
+            <p *ngIf="post.description" class="post-description">
+              {{ post.description }}
             </p>
-            <div class="post-metadata">
-              <time *ngIf="meta()?.date" [attr.datetime]="meta()?.date">{{ meta()?.date | date: 'longDate' }}</time>
-              <span *ngIf="meta()?.updated">Updated {{ meta()?.updated | date: 'mediumDate' }}</span>
-              <span *ngIf="meta()">{{ meta()?.readingMinutes }} min read</span>
-              <span *ngIf="stats()?.configured">{{ stats()?.views | number }} {{ stats()?.views === 1 ? 'view' : 'views' }}</span>
-              <span *ngIf="stats()?.configured">{{ stats()?.likes | number }} {{ stats()?.likes === 1 ? 'like' : 'likes' }}</span>
-              <a *ngIf="commentCount() !== undefined" href="#comments-heading" class="post-meta-link"
-                (click)="scrollToHeading($event, 'comments-heading')">{{ commentCount() }} {{ commentCount() === 1 ? 'comment' : 'comments' }}</a>
+            <div class="post-byline">
+              <a routerLink="/" class="post-author">
+                <span class="post-author-mark" aria-hidden="true">ts.</span>
+                <span><span class="post-author-label">Written by</span><span class="block">Tanmay Singh</span></span>
+              </a>
+              <div class="post-metadata">
+                <time [attr.datetime]="post.date">{{ post.date | date: 'longDate' }}</time>
+                <span>{{ post.readingMinutes }} min read</span>
+                <span *ngIf="post.updated">Updated {{ post.updated | date: 'mediumDate' }}</span>
+              </div>
             </div>
-            <div *ngIf="meta()?.tags?.length" class="post-tags" aria-label="Topics">
-              <a *ngFor="let tag of meta()?.tags" routerLink="/blog" [queryParams]="{ tag }" class="post-tag">{{ tag }}</a>
+            <div *ngIf="post.tags.length" class="post-tags" aria-label="Topics">
+              <a *ngFor="let tag of post.tags" routerLink="/blog" [queryParams]="{ tag }" class="post-tag">{{ tag }}</a>
             </div>
           </div>
         </header>
 
-        <div *ngIf="toc().length > 1" class="container article-shell mb-10 lg:hidden">
-          <details class="border-y border-hair py-4">
-            <summary class="cursor-pointer text-sm font-medium py-2">On this page</summary>
+        <div *ngIf="sectionToc().length > 1" class="container article-shell mb-10 xl:hidden">
+          <details class="post-mobile-contents">
+            <summary>In this article <span>{{ sectionToc().length }} sections</span></summary>
             <nav aria-label="Article contents" class="pt-3 max-h-[60dvh] overflow-y-auto">
               <a *ngFor="let entry of sectionToc()"
                 [href]="'#' + entry.id"
                 (click)="scrollToHeading($event, entry.id)"
-                class="block py-2 text-sm text-muted hover:text-accent no-underline"
-                [class.pl-4]="entry.depth === 3">{{ entry.text }}</a>
+                [attr.aria-current]="activeId() === entry.id ? 'location' : null"
+                class="block py-2.5 text-sm text-muted hover:text-accent no-underline">{{ entry.text }}</a>
             </nav>
           </details>
         </div>
 
         <!-- Body + table of contents -->
-        <div class="container article-shell article-layout">
-          <div class="min-w-0">
-            <div *ngIf="loading()" class="blog-loading">Loading post…</div>
+        <div class="container article-shell article-layout" [class.has-contents]="sectionToc().length > 1">
+          <div class="article-main">
+            <div *ngIf="loading()" class="post-loading" role="status">
+              <span class="blog-loading">Opening the article…</span>
+              <div class="post-loading-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
             <div #content class="blog-prose" (click)="onContentClick($event)"></div>
 
             <p *ngIf="reactionMessage()" role="status" class="text-xs text-muted mt-8 max-w-[720px]">
@@ -90,7 +117,7 @@ const HEADER_OFFSET = 88;
               <button type="button" class="inline-link bg-transparent border-x-0 border-t-0 ml-2" [disabled]="retryingStats()" (click)="retryStats()">{{ retryingStats() ? 'Checking…' : 'Retry' }}</button>
             </p>
             <!-- Reactions & share -->
-            <div *ngIf="!loading()" class="mt-16 pt-8 border-t border-hair flex flex-wrap items-center justify-between gap-6 max-w-[720px]">
+            <div *ngIf="!loading()" class="post-actions">
               <button
                 type="button"
                 (click)="like()"
@@ -102,7 +129,7 @@ const HEADER_OFFSET = 88;
                 <span *ngIf="stats()?.configured" class="font-mono text-[11px] text-muted">{{ stats()?.likes | number }}</span>
               </button>
 
-              <div class="flex flex-wrap items-center gap-4 text-[13px]">
+              <div class="post-share flex flex-wrap items-center gap-4 text-[13px]">
                 <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">Share</span>
                 <button *ngIf="canNativeShare" type="button" (click)="nativeShare()" class="inline-link bg-transparent border-x-0 border-t-0">Share…</button>
                 <button type="button" (click)="copyLink()" class="inline-link bg-transparent border-x-0 border-t-0">
@@ -126,15 +153,16 @@ const HEADER_OFFSET = 88;
             <app-blog-comments *ngIf="!loading()" [slug]="slug()" (countChange)="loadedComments.set($event)" />
           </div>
 
-          <aside *ngIf="toc().length > 1" class="post-contents hidden lg:block" aria-label="On this page">
-            <nav class="sticky top-24 max-h-[calc(100dvh-120px)] overflow-y-auto pr-2">
-              <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-muted m-0 mb-4">On this page</p>
+          <aside *ngIf="sectionToc().length > 1" class="post-contents hidden xl:block" aria-label="In this article">
+            <nav class="sticky top-24 max-h-[calc(100dvh-120px)] overflow-y-auto pr-3">
+              <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-muted m-0 mb-5">In this article</p>
               <ol class="m-0 p-0 list-none border-l border-hair">
                 <li *ngFor="let entry of sectionToc()">
                   <a
                     [href]="'#' + entry.id"
                     (click)="scrollToHeading($event, entry.id)"
-                    class="toc-section-link block py-2 text-[12px] leading-relaxed no-underline border-l -ml-px pl-4 transition-colors"
+                    [attr.aria-current]="activeId() === entry.id ? 'location' : null"
+                    class="toc-section-link block py-2.5 text-[13px] leading-relaxed no-underline border-l -ml-px pl-4 transition-colors"
                     [ngClass]="activeId() === entry.id ? 'text-accent border-accent' : 'text-muted border-transparent hover:text-fg'">
                     {{ entry.text }}
                   </a>
@@ -146,14 +174,15 @@ const HEADER_OFFSET = 88;
 
         <!-- Related posts -->
         <section *ngIf="!loading() && related().length" class="container article-shell mt-20" aria-labelledby="related-heading">
-          <h2 id="related-heading" class="font-mono text-[11px] uppercase tracking-[0.08em] text-muted font-normal m-0 mb-6">Keep reading</h2>
+          <h2 id="related-heading" class="post-section-title">Keep reading</h2>
           <div class="related-posts">
             <a *ngFor="let post of related()" [routerLink]="['/blog', post.slug]" class="related-card">
-              <div class="related-cover">
-                <img *ngIf="post.cover" [src]="post.cover" [alt]="post.coverAlt" loading="lazy" />
+              <div class="related-cover" *ngIf="post.cover">
+                <img [src]="post.cover" [alt]="post.coverAlt" loading="lazy" />
               </div>
-              <span class="related-title">{{ post.title }}</span>
               <span class="related-meta">{{ post.date | date: 'mediumDate' }} · {{ post.readingMinutes }} min read</span>
+              <span class="related-title">{{ post.title }}</span>
+              <span class="related-action">Read article <span aria-hidden="true">↗</span></span>
             </a>
           </div>
         </section>
@@ -229,6 +258,8 @@ const HEADER_OFFSET = 88;
       gap: 10px;
       padding: 12px 18px;
       border: 1px solid var(--hair-2);
+      border-radius: 6px;
+      min-height: 44px;
       background: transparent;
       color: var(--fg);
       font: 500 14px/1 var(--sans);
@@ -273,6 +304,7 @@ export class BlogPostComponent {
   private previousOverflow?: string;
 
   readonly meta = computed(() => this.blog.posts().find(p => p.slug === this.slug()));
+  readonly suggested = computed(() => [...this.blog.posts()].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3));
   private readonly index = computed(() => this.blog.posts().findIndex(p => p.slug === this.slug()));
   readonly newer = computed(() => (this.index() > 0 ? this.blog.posts()[this.index() - 1] : undefined));
   readonly older = computed(() => (this.index() >= 0 ? this.blog.posts()[this.index() + 1] : undefined));
@@ -316,6 +348,11 @@ export class BlogPostComponent {
 
     // The index may arrive after the body, so keep the tab title and description in sync with it.
     effect(() => {
+      if (this.notFound()) {
+        this.title.setTitle('Post not found · Tanmay Singh');
+        this.metaTags.updateTag({ name: 'description', content: 'This post could not be found. Browse recent writing by Tanmay Singh.' });
+        return;
+      }
       const post = this.meta();
       if (!post) return;
       this.title.setTitle(`${post.title} · Tanmay Singh`);
