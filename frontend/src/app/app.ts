@@ -6,6 +6,7 @@ import { FooterComponent } from './core/components/footer/footer.component';
 import { SearchModalComponent } from './core/components/search-modal/search-modal.component';
 import { PortfolioDataService } from './core/services/portfolio-data.service';
 import { AnalyticsService } from './core/services/analytics.service';
+import { PageLayoutService } from './core/services/page-layout.service';
 
 @Component({
   selector: 'app-root',
@@ -22,6 +23,7 @@ import { AnalyticsService } from './core/services/analytics.service';
 })
 export class App {
   private dataService = inject(PortfolioDataService);
+  readonly layout = inject(PageLayoutService);
 
   constructor() {
     inject(AnalyticsService).start();

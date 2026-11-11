@@ -19,6 +19,7 @@ import { BlogStats, ShareChannel } from '../../core/models/portfolio.model';
 import { TocEntry, renderMarkdown } from './markdown';
 import { highlightCode, renderCharts, renderDiagrams } from './enhance';
 import { BlogCommentsComponent } from './blog-comments.component';
+import { DinoNotFoundComponent } from '../not-found/dino-not-found.component';
 
 const VIEWED_KEY = 'blog:viewed';
 const HEADER_OFFSET = 88;
@@ -26,43 +27,16 @@ const HEADER_OFFSET = 88;
 @Component({
   selector: 'app-blog-post',
   standalone: true,
-  imports: [CommonModule, RouterLink, BlogCommentsComponent],
+  imports: [CommonModule, RouterLink, BlogCommentsComponent, DinoNotFoundComponent],
   template: `
-    <div class="fixed top-0 left-0 right-0 h-[3px] z-50 pointer-events-none" aria-hidden="true">
+    <div *ngIf="!notFound()" class="fixed top-0 left-0 right-0 h-[3px] z-50 pointer-events-none" aria-hidden="true">
       <div class="h-full bg-accent origin-left" [style.transform]="'scaleX(' + progress() + ')'"></div>
     </div>
 
-    <main class="w-full">
-      <!-- Not found -->
-      <section *ngIf="notFound()" class="container article-shell missing-post" aria-labelledby="missing-post-title">
-        <div class="missing-intro">
-          <div>
-            <p class="post-eyebrow">404 · A little off the beaten path</p>
-            <h1 id="missing-post-title" class="post-title">That post isn't here.</h1>
-            <p class="post-description">The link may be out of date, or there may be a typo in the address. There’s still plenty to explore on the workbench.</p>
-            <div class="flex flex-wrap items-center gap-6 mt-7">
-              <a routerLink="/blog" class="primary-cta"><span aria-hidden="true">←</span> Browse the blog</a>
-              <a routerLink="/" class="inline-link">Back home <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-          <span class="missing-number" aria-hidden="true">404</span>
-        </div>
-        <div *ngIf="suggested().length" class="missing-suggestions">
-          <h2 class="post-section-title">A few recent reads</h2>
-          <div class="related-posts">
-            <a *ngFor="let post of suggested()" [routerLink]="['/blog', post.slug]" class="related-card">
-              <div class="related-cover" *ngIf="post.cover">
-                <img [src]="post.cover" [alt]="post.coverAlt" loading="lazy" />
-              </div>
-              <span class="related-meta">{{ post.date | date: 'mediumDate' }} · {{ post.readingMinutes }} min read</span>
-              <span class="related-title">{{ post.title }}</span>
-              <span class="related-action">Read article <span aria-hidden="true">↗</span></span>
-            </a>
-          </div>
-        </div>
-      </section>
+    <app-dino-not-found *ngIf="notFound()" />
 
-      <article *ngIf="!notFound()" class="pb-20">
+    <main *ngIf="!notFound()" class="w-full">
+      <article class="pb-20">
         <!-- Post header -->
         <header *ngIf="meta() as post" class="container article-shell post-header">
           <div class="post-heading">
@@ -304,7 +278,6 @@ export class BlogPostComponent {
   private previousOverflow?: string;
 
   readonly meta = computed(() => this.blog.posts().find(p => p.slug === this.slug()));
-  readonly suggested = computed(() => [...this.blog.posts()].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3));
   private readonly index = computed(() => this.blog.posts().findIndex(p => p.slug === this.slug()));
   readonly newer = computed(() => (this.index() > 0 ? this.blog.posts()[this.index() - 1] : undefined));
   readonly older = computed(() => (this.index() >= 0 ? this.blog.posts()[this.index() + 1] : undefined));
@@ -350,7 +323,7 @@ export class BlogPostComponent {
     effect(() => {
       if (this.notFound()) {
         this.title.setTitle('Post not found · Tanmay Singh');
-        this.metaTags.updateTag({ name: 'description', content: 'This post could not be found. Browse recent writing by Tanmay Singh.' });
+        this.metaTags.updateTag({ name: 'description', content: 'This post could not be found. Press Space to play the dinosaur game.' });
         return;
       }
       const post = this.meta();
@@ -384,6 +357,7 @@ export class BlogPostComponent {
     try {
       markdown = await this.blog.getBody(slug);
     } catch {
+      if (this.slug() !== slug) return;
       this.notFound.set(true);
       this.loading.set(false);
       return;

@@ -1,9 +1,9 @@
-<a href="#main-content" class="skip-link">Skip to content</a>
-<div class="min-h-screen flex flex-col bg-bg text-fg font-sans">
-  <app-header></app-header>
+<a *ngIf="!layout.immersive()" href="#main-content" class="skip-link">Skip to content</a>
+<div class="min-h-screen flex flex-col bg-bg text-fg font-sans" [class.game-page]="layout.immersive()">
+  <app-header *ngIf="!layout.immersive()"></app-header>
   <div id="main-content" class="flex-1" tabindex="-1">
     <router-outlet></router-outlet>
   </div>
-  <app-footer></app-footer>
-  <app-search-modal></app-search-modal>
+  <app-footer *ngIf="!layout.immersive()"></app-footer>
+  <app-search-modal *ngIf="!layout.immersive()"></app-search-modal>
 </div>

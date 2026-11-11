@@ -25,6 +25,7 @@ export const routes: Routes = [
   },
   {
     path: '**',
-    redirectTo: ''
+    title: 'Page not found · Tanmay Singh',
+    loadComponent: () => import('./features/not-found/dino-not-found.component').then(m => m.DinoNotFoundComponent)
   }
 ];
