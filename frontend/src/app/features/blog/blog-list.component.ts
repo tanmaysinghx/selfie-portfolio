@@ -102,6 +102,7 @@ const PAGE_SIZE = 8;
                       autocomplete="off"
                       placeholder="Search posts"
                       [value]="query()"
+                      (focus)="blog.loadSearch()"
                       (input)="setQuery(searchInput.value)"
                       (keydown.escape)="setQuery(''); searchInput.blur()" />
                     <kbd *ngIf="!query()" aria-hidden="true">/</kbd>
@@ -135,6 +136,7 @@ const PAGE_SIZE = 8;
                 <li *ngFor="let post of pageItems()" class="border-b border-hair">
                   <a
                     [routerLink]="['/blog', post.slug]"
+                    [fragment]="hits().get(post.slug)?.id || undefined"
                     class="article-row group grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_128px] gap-6 sm:gap-8 py-6 text-fg no-underline items-center">
                     <div class="min-w-0">
                       <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 mb-2 font-mono text-[11px] uppercase tracking-[0.04em] text-muted">
@@ -155,6 +157,10 @@ const PAGE_SIZE = 8;
                         {{ post.title }}
                       </h3>
                       <p class="m-0 mt-2 text-muted text-[14px] leading-[1.7] max-w-[760px] line-clamp-2">{{ post.description }}</p>
+                      <p *ngIf="hits().get(post.slug) as hit" class="search-hit">
+                        <strong *ngIf="hit.heading">{{ hit.heading }}</strong>
+                        <span><ng-container *ngFor="let part of hit.snippet"><mark *ngIf="part.hit; else plain">{{ part.text }}</mark><ng-template #plain>{{ part.text }}</ng-template></ng-container></span>
+                      </p>
                       <div class="flex flex-wrap items-center gap-3 mt-3 text-[12px] text-muted">
                         <span *ngFor="let tag of post.tags | slice:0:2">{{ tag }}</span>
                         <span *ngIf="post.tags.length > 2" [attr.title]="post.tags.slice(2).join(', ')" [attr.aria-label]="'Also tagged ' + post.tags.slice(2).join(', ')">+{{ post.tags.length - 2 }}</span>
@@ -283,6 +289,9 @@ const PAGE_SIZE = 8;
       mask: radial-gradient(circle, transparent 10px, #000 11px);
     }
 
+    .search-hit { margin: 12px 0 0; padding-left: 14px; border-left: 2px solid var(--accent); font-size: 13px; line-height: 1.65; color: var(--muted); }
+    .search-hit strong { display: block; font-weight: 500; color: var(--fg); }
+    mark { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--fg); }
     .search { position: relative; flex: 1; width: 100%; min-width: 0; }
     .search input {
       width: 100%;
@@ -355,6 +364,7 @@ export class BlogListComponent {
     this.route.queryParamMap.pipe(takeUntilDestroyed()).subscribe(params => {
       this.activeTag.set(params.get('tag'));
       this.query.set(params.get('q') ?? '');
+      if (this.query().trim()) void this.blog.loadSearch();
       this.requestedPage.set(Math.max(1, Number.parseInt(params.get('page') ?? '1', 10) || 1));
     });
     // Optional: stats and "Most read" appear only if the API answers. The list never waits for it.
@@ -455,15 +465,14 @@ export class BlogListComponent {
 
   readonly filtering = computed(() => !!this.query().trim() || !!this.activeTag());
 
-  /** Every word must appear somewhere in the title, description or tags. */
+  private readonly results = computed(() => this.blog.search(this.query()));
+  /** Where the words were found, for posts that matched inside the article. */
+  readonly hits = computed(() => new Map(this.results().map(({ post, hit }) => [post.slug, hit])));
+
   readonly matches = computed(() => {
     const tag = this.activeTag();
-    const words = this.query().toLowerCase().split(/\s+/).filter(Boolean);
-    return this.newest().filter(p => {
-      if (tag && !p.tags.includes(tag)) return false;
-      const haystack = `${p.title} ${p.description} ${p.tags.join(' ')}`.toLowerCase();
-      return words.every(w => haystack.includes(w));
-    });
+    const posts = this.query().trim() ? this.results().map(({ post }) => post) : this.newest();
+    return tag ? posts.filter(p => p.tags.includes(tag)) : posts;
   });
 
   /** Featured posts pinned on top (newest first), then everything else newest first. */

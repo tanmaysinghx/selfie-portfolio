@@ -81,7 +81,13 @@ If each machine is paused 1% of the time, the chance that at least one is paused
 }
 ```
 
-You can watch it happen. This program pretends that a healthy machine answers in 1 ms and a paused one in 100 ms ([download it](FanOut.java)):
+Move the slider and watch the slow requests take over:
+
+```sim
+fan-out
+```
+
+The same thing in Java. This program pretends that a healthy machine answers in 1 ms and a paused one in 100 ms ([download it](FanOut.java)):
 
 ```java
 for (int r = 0; r < REQUESTS; r++) {

@@ -1,7 +1,9 @@
 import {
+  ApplicationRef,
   Component,
   DestroyRef,
   ElementRef,
+  EnvironmentInjector,
   HostListener,
   ViewChild,
   computed,
@@ -18,6 +20,7 @@ import { ReadingProgressService, ReadingState } from '../../core/services/readin
 import { BlogStats, ShareChannel } from '../../core/models/portfolio.model';
 import { TocEntry, renderMarkdown } from './markdown';
 import { highlightCode, renderCharts, renderDiagrams } from './enhance';
+import { mountSimulations } from './sims';
 import { BlogCommentsComponent } from './blog-comments.component';
 import { DinoNotFoundComponent } from '../not-found/dino-not-found.component';
 
@@ -252,6 +255,8 @@ export class BlogPostComponent {
   private title = inject(Title);
   private metaTags = inject(Meta);
   private destroyRef = inject(DestroyRef);
+  private appRef = inject(ApplicationRef);
+  private environmentInjector = inject(EnvironmentInjector);
 
   @ViewChild('content', { static: false }) content?: ElementRef<HTMLElement>;
   @ViewChild('imageDialog', { static: true }) imageDialog?: ElementRef<HTMLDialogElement>;
@@ -309,6 +314,7 @@ export class BlogPostComponent {
   );
 
   private charts: { destroy(): void }[] = [];
+  private simulations: { destroy(): void }[] = [];
   private observer?: IntersectionObserver;
   private headings: HTMLElement[] = [];
   private saveTimer?: ReturnType<typeof setTimeout>;
@@ -376,7 +382,9 @@ export class BlogPostComponent {
 
     // A shared section link (/blog/post#section) opens at that section; otherwise offer the saved place.
     const hash = decodeURIComponent(location.hash.slice(1));
-    const landedOnHash = !!hash && this.scrollToId(hash, 'auto');
+    // 'instant', because the site's CSS makes 'auto' a smooth scroll, which the growing page would throw off.
+    const landedOnHash = !!hash && this.scrollToId(hash, 'instant');
+    const readerMoved = landedOnHash ? this.watchForReader() : null;
     const saved = this.reading.get(slug);
     if (!landedOnHash && saved && saved.progress >= 0.05 && saved.progress < 0.95) this.resume.set(saved);
 
@@ -384,14 +392,31 @@ export class BlogPostComponent {
     this.loadStats(slug);
     void highlightCode(root);
     const diagrams = renderDiagrams(root);
+    const simulations = mountSimulations(root, this.appRef, this.environmentInjector).then(mounted => {
+      // Already on another post, whose teardown() ran before these existed.
+      if (root.isConnected && this.slug() === slug) this.simulations = mounted;
+      else mounted.forEach(simulation => simulation.destroy());
+    });
     this.charts = await renderCharts(root);
 
-    // Diagrams and charts change the page height as they draw, so land on the section again if the reader hasn't moved.
-    if (landedOnHash) {
-      const landedAt = window.scrollY;
-      await diagrams;
-      if (this.slug() === slug && Math.abs(window.scrollY - landedAt) < 2) this.scrollToId(hash, 'auto');
+    // Diagrams, charts and simulations change the page height as they draw, so land on the section again if the reader hasn't moved.
+    if (readerMoved) {
+      await Promise.all([diagrams, simulations]);
+      if (this.slug() === slug && !readerMoved()) this.scrollToId(hash, 'instant');
     }
+  }
+
+  /** Reports whether the reader has scrolled, tapped or pressed a key since this call. */
+  private watchForReader(): () => boolean {
+    const seen = new AbortController();
+    for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+      window.addEventListener(type, () => seen.abort(), { signal: seen.signal, passive: true });
+    }
+    return () => {
+      const moved = seen.signal.aborted;
+      seen.abort();
+      return moved;
+    };
   }
 
   private teardown(): void {
@@ -399,6 +424,8 @@ export class BlogPostComponent {
     this.closeZoom();
     this.charts.forEach(chart => chart.destroy());
     this.charts = [];
+    this.simulations.forEach(simulation => simulation.destroy());
+    this.simulations = [];
     this.observer?.disconnect();
   }
 

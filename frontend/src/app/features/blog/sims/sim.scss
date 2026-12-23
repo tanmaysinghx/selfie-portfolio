@@ -1,0 +1,28 @@
+// Shared by the simulations in this folder.
+:host { display: block; font-family: var(--sans); }
+p { margin: 0; }
+.kicker { font: 500 11px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-ink); }
+.title { margin: 4px 0 6px; font-size: 20px; line-height: 1.3; font-weight: 500; letter-spacing: -0.02em; color: var(--fg); }
+.intro, .result { font-size: 15px; line-height: 1.6; color: var(--muted); }
+.result { margin-top: 18px; color: var(--fg); }
+.note { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--hair); font-size: 13px; line-height: 1.55; color: var(--muted); }
+.controls { display: grid; gap: 14px; margin: 18px 0; }
+fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
+legend, .slider { font-size: 14px; color: var(--fg); }
+legend { padding: 0; margin-bottom: 6px; }
+.slider b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.slider input { display: block; width: 100%; height: 28px; margin: 4px 0 0; accent-color: var(--accent); cursor: pointer; }
+.option { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 12px; border: 1px solid var(--hair-2); border-radius: 6px; font-size: 14px; line-height: 1.3; color: var(--fg); cursor: pointer; }
+.option input { margin: 0; accent-color: var(--accent); }
+.option:has(input:checked) { border-color: var(--accent); background: var(--accent-wash); }
+.option:has(input:disabled) { opacity: 0.55; cursor: default; }
+.option:has(input:focus-visible), button:focus-visible, .slider input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button { min-height: 44px; padding: 8px 18px; border: 1px solid var(--accent); border-radius: 6px; background: var(--accent); color: var(--surface-raised); font: 500 15px/1.3 var(--sans); cursor: pointer; touch-action: manipulation; }
+button.quiet { background: transparent; color: var(--accent-ink); }
+button:disabled { opacity: 0.6; cursor: default; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 18px 0 0; }
+.stats div { padding: 12px 14px; border-radius: 6px; background: var(--bg-2); }
+dt { font-size: 13px; line-height: 1.4; color: var(--muted); }
+dd { margin: 2px 0 0; font-size: 22px; line-height: 1.3; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--fg); }
+.bad { color: var(--accent); }

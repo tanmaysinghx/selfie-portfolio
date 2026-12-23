@@ -24,6 +24,15 @@ describe('blog code editor panels', () => {
   });
 });
 
+describe('blog simulations', () => {
+  it('leaves a placeholder for a known simulation and explains an unknown one', () => {
+    expect(renderMarkdown('```sim\ntatkal\n```', 'test').html).toContain('data-sim="tatkal"');
+    const { html } = renderMarkdown('```sim\n<b>\n```', 'test');
+    expect(html).not.toContain('data-sim');
+    expect(html).toContain('&lt;b&gt;');
+  });
+});
+
 describe('blog heading links', () => {
   it('gives each heading a labelled, focusable link to itself after its text', () => {
     const { html, toc } = renderMarkdown('## Cookies: the *leakiest* wall', 'test');

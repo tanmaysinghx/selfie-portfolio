@@ -271,6 +271,14 @@ The interesting choices:
 4. **Contention is serialized per train.** One queue per train + date + class, allocated in memory, written durably.
 5. **Payments can't be lost.** Idempotency keys, a state machine and reconciliation mean the worst case is a refund, never a double charge or a phantom ticket.
 
+### Try to get a ticket
+
+Try it with the rules off first, as fast as you can. Then turn on the identity checks and the random draw, separately and together, and watch who gets the 40 berths.
+
+```sim
+tatkal
+```
+
 ## 8. What to steal for your own systems
 
 You probably don't run a railway. You may well run:

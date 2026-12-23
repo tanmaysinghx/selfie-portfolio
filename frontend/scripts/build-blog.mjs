@@ -1,8 +1,10 @@
 // Scans public/posts/<slug>/index.md and writes public/posts/index.json,
 // the manifest the blog list, search and post pages read at runtime.
+// Also writes public/posts/search.json, the full text of every post, fetched only when a reader searches.
 // Runs automatically before `npm start` (with --drafts) and `npm run build` (so on every Vercel deploy).
 import { readdir, readFile, writeFile, stat } from 'node:fs/promises';
 import { join } from 'node:path';
+import { loadRenderer } from './load-renderer.mjs';
 
 const BLOG_DIR = join(import.meta.dirname, '..', 'public', 'posts');
 const WORDS_PER_MINUTE = 220;
@@ -48,7 +50,34 @@ function readingMinutes(body) {
   return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
 }
 
+const ENTITIES = { '&quot;': '"', '&lt;': '<', '&gt;': '>', '&amp;': '&', '&#39;': "'" };
+
+/** Splits a rendered post into sections, so a search result can link to the right heading. */
+function searchSections(html) {
+  const sections = [];
+  for (const chunk of html.split(/(?=<h[23] id=")/)) {
+    const heading = chunk.match(/^<h[23] id="([^"]*)">([\s\S]*?)<a class="blog-anchor"[\s\S]*?<\/h[23]>/);
+    const text = plainText(heading ? chunk.slice(heading[0].length) : chunk);
+    if (heading || text) sections.push({ id: heading?.[1] ?? '', heading: heading ? plainText(heading[2]) : '', text });
+  }
+  return sections;
+}
+
+function plainText(html) {
+  return html
+    .replace(/<div class="blog-code-bar">[\s\S]*?<\/button>\s*<\/div>/g, ' ')
+    .replace(/<span class="blog-code-numbers"[\s\S]*?<\/span>/g, ' ')
+    .replace(/<span class="blog-zoom-hint">[^<]*<\/span>|<div class="blog-loading">[^<]*<\/div>/g, ' ')
+    .replace(/<\/?(?:strong|em|a|code|span|del|b|i)\b[^>]*>/g, '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&(?:quot|lt|gt|amp|#39);/g, entity => ENTITIES[entity])
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 async function main() {
+  const renderMarkdown = await loadRenderer();
+  const search = [];
   const entries = await readdir(BLOG_DIR, { withFileTypes: true }).catch(() => []);
   const posts = [];
 
@@ -64,6 +93,7 @@ async function main() {
       continue;
     }
 
+    search.push({ slug: entry.name, sections: searchSections(renderMarkdown(body, entry.name).html) });
     const asset = p => (p && !/^(https?:)?\//.test(p) ? `/posts/${entry.name}/${p}` : p);
     posts.push({
       slug: entry.name,
@@ -83,6 +113,7 @@ async function main() {
 
   posts.sort((a, b) => b.date.localeCompare(a.date));
   await writeFile(join(BLOG_DIR, 'index.json'), JSON.stringify(posts, null, 2) + '\n');
+  await writeFile(join(BLOG_DIR, 'search.json'), JSON.stringify(search) + '\n');
   console.log(`[blog] indexed ${posts.length} post(s)`);
 }
 

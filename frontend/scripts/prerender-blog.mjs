@@ -3,9 +3,8 @@
 // canonical, Open Graph, JSON-LD and the full article text) plus sitemap.xml, robots.txt and rss.xml,
 // so search engines and link previews see the content without running JavaScript.
 import { mkdir, readFile, writeFile, access } from 'node:fs/promises';
-import { join, dirname } from 'node:path';
-import { pathToFileURL } from 'node:url';
-import ts from 'typescript';
+import { join } from 'node:path';
+import { loadRenderer } from './load-renderer.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const DIST = join(ROOT, 'dist', 'selfie-portfolio', 'browser');
@@ -16,19 +15,6 @@ const DEFAULT_IMAGE = '/images/tanmay/portrait-scarf.webp';
 const escapeHtml = s =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const exists = p => access(p).then(() => true, () => false);
-
-/** Compiles the app's markdown.ts to plain JS so the build renders posts exactly like the browser does. */
-async function loadRenderer() {
-  const source = await readFile(join(ROOT, 'src/app/features/blog/markdown.ts'), 'utf8');
-  const { outputText } = ts.transpileModule(source, {
-    compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 }
-  });
-  // Inside node_modules so the compiled file can resolve its own `marked` import.
-  const out = join(ROOT, 'node_modules', '.cache', 'blog-prerender', 'markdown.mjs');
-  await mkdir(dirname(out), { recursive: true });
-  await writeFile(out, outputText);
-  return (await import(`${pathToFileURL(out).href}?t=${Date.now()}`)).renderMarkdown;
-}
 
 /** Social networks can't show SVG, so an SVG cover uses a same-named .png next to it when there is one. */
 async function socialImage(post) {

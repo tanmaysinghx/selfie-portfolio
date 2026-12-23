@@ -22,6 +22,7 @@ frontend/out-tsc/
 frontend/.angular/cache
 frontend/coverage/
 frontend/public/posts/index.json
+frontend/public/posts/search.json
 frontend/.vercel
 npm-debug.log
 yarn-error.log

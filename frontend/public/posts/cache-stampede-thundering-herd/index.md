@@ -237,6 +237,14 @@ Assume every fix above will fail one day. The database should still survive:
 - **Circuit breaker**: if the DB error rate spikes, stop sending it the expensive query for a while and serve stale or degraded results.
 - **Connection pool limits** that are deliberately *smaller* than what the DB can take, so app servers can't collectively overload it.
 
+### Try the fixes yourself
+
+Send the crowd with no protection first. Then switch on one fix at a time, and compare 100 keys with one very hot key: jitter rescues the first and does nothing for the second.
+
+```sim
+stampede
+```
+
 ## 6. Which fix when?
 
 | Situation | Reach for |

@@ -1,6 +1,7 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Observable, firstValueFrom, timeout } from 'rxjs';
+import { SearchDocument, SearchHit, searchDocument, searchWords } from './blog-search';
 import { BlogComment, BlogCommentPage, BlogPostMeta, BlogStats, Insights, PostedComment, ShareChannel } from '../models/portfolio.model';
 
 const LIKED_KEY = 'blog:keystone-liked';
@@ -27,6 +28,10 @@ export class BlogService {
   readonly insights = signal<Insights | null>(null);
   private insightsAt = 0;
 
+  /** Full text of every post; empty until the reader first searches. */
+  private readonly searchDocuments = signal<SearchDocument[]>([]);
+  private searchRequested = false;
+
   constructor() {
     this.loadIndex();
   }
@@ -39,6 +44,38 @@ export class BlogService {
     } finally {
       this.isLoaded.set(true);
     }
+  }
+
+  /** Fetches the full-text index once. Until it arrives (or if it fails), search covers titles and tags. */
+  async loadSearch(): Promise<void> {
+    if (this.searchRequested) return;
+    this.searchRequested = true;
+    try {
+      this.searchDocuments.set(await firstValueFrom(this.http.get<SearchDocument[]>('/posts/search.json')));
+    } catch (err) {
+      this.searchRequested = false;
+      console.warn('Error fetching search index:', err);
+    }
+  }
+
+  /**
+   * Posts containing every word, newest first within each group: matches in the title, description
+   * or tags lead, then matches inside the article, which carry the section and a snippet.
+   */
+  search(query: string): { post: BlogPostMeta; hit: SearchHit | null }[] {
+    const words = searchWords(query);
+    if (!words.length) return [];
+    const documents = new Map(this.searchDocuments().map(doc => [doc.slug, doc]));
+    const byTitle: { post: BlogPostMeta; hit: SearchHit | null }[] = [];
+    const byText: typeof byTitle = [];
+    for (const post of [...this.posts()].sort((a, b) => b.date.localeCompare(a.date))) {
+      const known = `${post.title} ${post.description} ${post.tags.join(' ')}`.toLowerCase();
+      if (words.every(word => known.includes(word))) { byTitle.push({ post, hit: null }); continue; }
+      const doc = documents.get(post.slug);
+      const hit = doc ? searchDocument(doc, words, known) : null;
+      if (hit) byText.push({ post, hit });
+    }
+    return [...byTitle, ...byText];
   }
 
   /** Raw markdown of a post with its frontmatter stripped. */

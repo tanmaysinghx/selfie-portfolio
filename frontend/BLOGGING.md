@@ -34,6 +34,7 @@ draft: true                # optional; visible in `npm start`, never deployed
 | `![Alt](diagram.png "Caption")` | Figure with caption, click to zoom |
 | ` ```mermaid ` block | Flowchart / sequence / ER / state diagram ([syntax](https://mermaid.js.org/intro/)) |
 | ` ```chart ` block with Chart.js JSON | Interactive chart in the site palette, plus a "View data" table |
+| ` ```sim ` block with `fan-out`, `stampede` or `tatkal` | Playable simulation (code in `src/app/features/blog/sims/`; add new names to `SIMS` in `markdown.ts`) |
 | ` ```youtube ` block: URL, then optional caption line | Click-to-play video (privacy-enhanced embed) |
 | `> [!NOTE]` / `[!TIP]` / `[!IMPORTANT]` / `[!WARNING]` / `[!CAUTION]` | Coloured callout box |
 | ` ```java ` (any language) | Highlighted code with a Copy button |

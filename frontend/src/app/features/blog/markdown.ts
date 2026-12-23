@@ -11,6 +11,10 @@ export interface RenderedPost {
   toc: TocEntry[];
 }
 
+/** Playable simulations, see the sims folder. */
+export const SIMS = ['fan-out', 'stampede', 'tatkal'] as const;
+export type SimName = (typeof SIMS)[number];
+
 const CALLOUTS: Record<string, string> = {
   NOTE: 'Note',
   TIP: 'Tip',
@@ -46,7 +50,7 @@ function youtubeId(input: string): string | null {
 
 /**
  * Renders a post's markdown to HTML. Beyond standard markdown it understands:
- * ```mermaid``` flowcharts, ```chart``` Chart.js configs, ```youtube``` embeds,
+ * ```mermaid``` flowcharts, ```chart``` Chart.js configs, ```youtube``` embeds, ```sim``` simulations,
  * GitHub-style `> [!NOTE]` callouts and image captions from the image title.
  */
 export function renderMarkdown(markdown: string, slug: string): RenderedPost {
@@ -82,6 +86,12 @@ export function renderMarkdown(markdown: string, slug: string): RenderedPost {
 
         if (language === 'chart') {
           return `<figure class="blog-chart" data-chart="${encodeURIComponent(text)}"><div class="blog-loading">Loading chart…</div></figure>\n`;
+        }
+
+        if (language === 'sim') {
+          const name = text.trim();
+          if (!SIMS.some(sim => sim === name)) return `<p class="blog-error">There is no simulation called “${escapeHtml(name)}”. Use one of: ${SIMS.join(', ')}.</p>\n`;
+          return `<figure class="blog-sim" data-sim="${name}"><div class="blog-loading">Loading simulation…</div></figure>\n`;
         }
 
         if (language === 'youtube') {
