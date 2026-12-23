@@ -1,6 +1,7 @@
 import { Component, Input, OnDestroy, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HeroConfig } from '../../../../core/models/portfolio.model';
+import { seasonalTheme } from '../../../../core/seasonal-theme';
 import { HairlineArtDirective } from '../../../../shared/directives/hairline-art.directive';
 
 @Component({
@@ -16,7 +17,7 @@ import { HairlineArtDirective } from '../../../../shared/directives/hairline-art
         <div class="hero-copy">
 
           <p class="eyebrow hero-eyebrow"><span class="status-dot"></span> Java full-stack engineer · Gurgaon, India</p>
-          <p class="hero-greeting">Hello, I’m Tanmay <span aria-hidden="true">↗</span></p>
+          <p class="hero-greeting">{{ greeting }}, I’m Tanmay <span aria-hidden="true">↗</span></p>
 
           <!-- Identity Stage: Engineer, Builder, Explorer -->
           <div class="identity-list" (mouseenter)="stopAutoplay()" (focusin)="stopAutoplay()">
@@ -147,6 +148,8 @@ import { HairlineArtDirective } from '../../../../shared/directives/hairline-art
 })
 export class HeroSectionComponent implements OnInit, OnDestroy {
   @Input() hero: HeroConfig | null = null;
+
+  readonly greeting = { christmas: 'Merry Christmas', newyear: 'Happy New Year', snow: 'Hello' }[seasonalTheme() ?? 'snow'];
 
   readonly activeIndex = signal<number>(0);
   private autoplayTimer: ReturnType<typeof setInterval> | null = null;

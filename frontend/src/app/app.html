@@ -1,9 +1,12 @@
 <a *ngIf="!layout.immersive()" href="#main-content" class="skip-link">Skip to content</a>
-<div class="min-h-screen flex flex-col bg-bg text-fg font-sans" [class.game-page]="layout.immersive()">
+<div class="isolate min-h-screen flex flex-col bg-bg text-fg font-sans" [class.game-page]="layout.immersive()">
+  <app-seasonal-fall *ngIf="theme && !layout.immersive()" [confetti]="theme === 'newyear'"></app-seasonal-fall>
+  <app-snow-piles *ngIf="(theme === 'snow' || theme === 'christmas') && !layout.immersive()"></app-snow-piles>
   <app-header *ngIf="!layout.immersive()"></app-header>
   <div id="main-content" class="flex-1" tabindex="-1">
     <router-outlet></router-outlet>
   </div>
   <app-footer *ngIf="!layout.immersive()"></app-footer>
+  <app-game-dock *ngIf="!layout.immersive()"></app-game-dock>
   <app-search-modal *ngIf="!layout.immersive()"></app-search-modal>
 </div>

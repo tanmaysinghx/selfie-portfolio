@@ -1,16 +1,18 @@
 {
   "heading": "The",
   "highlight": "toolbox.",
-  "intro": "Ten years of Java history live in the systems I work on, from EJB to virtual threads. I'm comfortable at either end of it.",
+  "intro": "My work spans a lot of Java history, from JSP and JSF to virtual threads. I'm comfortable at either end of it.",
   "groups": [
     { "label": "Languages", "items": ["Java", "TypeScript", "SQL"] },
-    { "label": "Backend", "items": ["Spring Boot", "Spring Framework", "REST APIs", "JSP", "JSF", "Servlets", "EJB"] },
-    { "label": "Frontend", "items": ["Angular", "RxJS", "Signals", "Single-SPA", "Material UI", "Tailwind"] },
-    { "label": "System design", "items": ["Microservices", "Modular monoliths", "Micro frontends", "Event-driven", "Layered architecture"] },
-    { "label": "Data & messaging", "items": ["MySQL", "PostgreSQL", "Redis", "Kafka"] },
-    { "label": "Cloud & DevOps", "items": ["AWS EC2", "Lambda", "CloudWatch", "Docker", "Jenkins", "GitHub Actions"] },
-    { "label": "Security", "items": ["Okta", "OAuth2", "OIDC", "JWT", "RBAC"] },
-    { "label": "Observability", "items": ["Splunk", "CloudWatch", "Micrometer"] }
+    { "label": "Backend", "items": ["Spring Boot", "Spring Framework", "REST APIs"] },
+    { "label": "Frontend", "items": ["Angular", "RxJS", "Signals", "Single-SPA", "Tailwind"] },
+    { "label": "System design", "items": ["Microservices", "Modular monoliths", "Micro frontends", "Event-driven", "REST API design", "API integration"] },
+    { "label": "Data & messaging", "items": ["MySQL", "PostgreSQL", "Redis", "IBM MQ"] },
+    { "label": "Cloud & DevOps", "items": ["AWS S3", "ECS", "EKS", "Docker", "Jenkins", "GitHub Actions"] },
+    { "label": "Security", "items": ["Okta", "OAuth2", "OIDC", "JWT", "RBAC", "Java KeyStore", "TLS certificates"] },
+    { "label": "Observability", "items": ["CloudWatch", "Micrometer"] },
+    { "label": "Legacy & tools", "items": ["JSP", "JSF", "Servlets", "TomEE", "Git", "Bitbucket", "Maven", "Gradle", "npm"] },
+    { "label": "AI tools", "items": ["Claude", "GitHub Copilot"] }
   ],
   "terminal": {
     "prompt": "tanmay@gurgaon:~$",
@@ -33,8 +35,8 @@
         "description": "what I run on",
         "output": [
           "openjdk version \"25\" (side projects, virtual threads included)",
-          "openjdk version \"17\" (production, after I migrated it from 11)",
-          "jsf + ejb (still under maintenance, lovingly)"
+          "openjdk version \"17\" (production, after helping migrate it from 11)",
+          "jsf + jsp (still under maintenance, lovingly)"
         ]
       },
       {
@@ -50,6 +52,7 @@
         "command": "cat certs.txt",
         "description": "certifications",
         "output": [
+          "✓ Claude Certified Associate, Foundations",
           "✓ AWS Certified Solutions Architect, Associate",
           "✓ AWS Certified Developer, Associate",
           "✓ AWS Certified Cloud Practitioner",
@@ -60,7 +63,7 @@
         "command": "git log --oneline -3",
         "description": "career, abridged",
         "output": [
-          "a1g2023 feat: Systems Engineer @ TCS (AIG). JSF → Angular 17, 50+ APIs",
+          "a1g2023 feat: Systems Engineer @ TCS (AIG). JSF → Angular 17, Spring Boot 3",
           "v4n2021 feat: Senior Systems Engineer @ Infosys (Vanguard). Micro frontends",
           "s7m2017 chore: B.Tech CSE @ SRM Institute of Science and Technology"
         ]
@@ -78,6 +81,7 @@
   },
   "certificationsTitle": "Certified",
   "certifications": [
+    { "name": "Claude Certified Associate", "issuer": "Anthropic", "valid": "Foundations" },
     { "name": "Solutions Architect, Associate", "issuer": "AWS", "valid": "Valid to Jul 2028" },
     { "name": "Developer, Associate", "issuer": "AWS", "valid": "Valid to Aug 2028" },
     { "name": "Cloud Practitioner", "issuer": "AWS", "valid": "Valid to Jun 2028" },

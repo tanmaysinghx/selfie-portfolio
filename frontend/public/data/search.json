@@ -1,7 +1,8 @@
 [
   { "category": "Navigation", "title": "Home", "description": "Back to the top", "href": "#", "keywords": "home start top hero" },
-  { "category": "Work", "title": "TCS · AIG", "description": "Systems Engineer: JSF → Angular 17, 50+ Spring Boot APIs, Okta & RBAC", "href": "#work", "keywords": "tata consultancy services aig insurance quote bind angular spring boot java 17 tomee okta splunk experience job" },
-  { "category": "Work", "title": "Infosys · Vanguard", "description": "Senior Systems Engineer: micro frontends with Single-SPA, Angular & Spring Boot", "href": "#work", "keywords": "infosys vanguard finance single-spa micro frontend rxjs jasmine karma experience job" },
+  { "category": "Navigation", "title": "Dino run", "description": "Play the dinosaur game", "href": "/play", "keywords": "play game dino dinosaur jump cactus fun" },
+  { "category": "Work", "title": "TCS · AIG", "description": "Systems Engineer: JSF → Angular 17, Spring Boot 3, IBM MQ & Okta", "href": "#work", "keywords": "tata consultancy services aig insurance quote bind angular spring boot java 17 tomee okta ibm mq jks s3 experience job" },
+  { "category": "Work", "title": "Infosys · Vanguard", "description": "Senior Systems Engineer: micro frontends with Single-SPA, Angular & Spring Boot", "href": "#work", "keywords": "infosys vanguard finance single-spa micro frontend rxjs experience job" },
   { "category": "Project", "title": "Portal SSO", "description": "Self-hosted OAuth 2.1 / OIDC identity provider in a single jar", "href": "#open-source", "keywords": "sso oauth oidc identity auth login pkce mfa" },
   { "category": "Project", "title": "Hidenseek VPN", "description": "Self-hosted WireGuard VPN with Portal SSO sign-in", "href": "#open-source", "keywords": "vpn wireguard tauri android linux windows" },
   { "category": "Project", "title": "OpenCourier", "description": "Notification platform: email, SMS, push and webhooks", "href": "#open-source", "keywords": "notification email sms push webhook rabbitmq template" },
@@ -12,8 +13,8 @@
   { "category": "Library", "title": "Nova AI Agent SDK", "description": "Java 25 AI agents with tool calling and RAG", "href": "#open-source", "keywords": "ai agent llm rag openai claude gemini ollama" },
   { "category": "Library", "title": "JMapX", "description": "Bytecode-level Java application analysis & mapping", "href": "#open-source", "keywords": "analysis bytecode call graph java tool" },
   { "category": "npm", "title": "ts-nodify", "description": "Scaffold an Express backend in seconds", "href": "#open-source", "keywords": "npm cli node express scaffold" },
-  { "category": "Stack", "title": "Skills & terminal", "description": "Java, Spring Boot, Angular, AWS, Kafka, Redis and a tiny shell", "href": "#stack", "keywords": "skills stack tech java spring angular aws kafka redis docker jenkins terminal" },
-  { "category": "Stack", "title": "Certifications", "description": "AWS Solutions Architect, Developer, Cloud Practitioner · Azure Fundamentals", "href": "#certifications", "keywords": "aws azure certified certification" },
+  { "category": "Stack", "title": "Skills & terminal", "description": "Java, Spring Boot, Angular, AWS, IBM MQ, Redis and more", "href": "#stack", "keywords": "skills stack tech java spring angular aws ibm mq redis docker jenkins claude copilot" },
+  { "category": "Stack", "title": "Certifications", "description": "Claude Associate · AWS Solutions Architect, Developer, Cloud Practitioner · Azure Fundamentals", "href": "#certifications", "keywords": "claude anthropic aws azure certified certification" },
   { "category": "Contact", "title": "Get in touch", "description": "tanmaysinghx@gmail.com", "href": "#contact", "keywords": "contact email hire mail" },
-  { "category": "Contact", "title": "Résumé (PDF)", "description": "Download the September 2026 résumé", "href": "/resume/Tanmay-Singh-Resume.pdf", "keywords": "resume cv pdf download" }
+  { "category": "Contact", "title": "Résumé (PDF)", "description": "Download the latest résumé", "href": "/resume/Tanmay-Singh-Resume.pdf", "keywords": "resume cv pdf download" }
 ]

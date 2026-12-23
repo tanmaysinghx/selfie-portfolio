@@ -1,3 +1,6 @@
+// Colours live in src/styles.scss so themes can swap them; color-mix keeps `/opacity` modifiers working.
+const themed = name => `color-mix(in srgb, var(--${name}) calc(<alpha-value> * 100%), transparent)`;
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
@@ -6,18 +9,18 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        bg: '#f5f1ea',
-        'bg-2': '#efeae0',
-        fg: '#1a1816',
-        muted: '#6b635a',
-        'muted-2': '#6f675e',
-        hair: '#e1dacb',
-        'hair-2': '#d6cebd',
-        accent: '#a44224',
-        'accent-ink': '#7a3318',
-        'accent-wash': 'rgba(164, 66, 36, 0.04)',
-        'surface-page': '#f5f1ea',
-        'surface-alt': '#efeae0'
+        bg: themed('bg'),
+        'bg-2': themed('bg-2'),
+        fg: themed('fg'),
+        muted: themed('muted'),
+        'muted-2': themed('muted-2'),
+        hair: themed('hair'),
+        'hair-2': themed('hair-2'),
+        accent: themed('accent'),
+        'accent-ink': themed('accent-ink'),
+        'accent-wash': 'var(--accent-wash)',
+        'surface-page': themed('surface-page'),
+        'surface-alt': themed('surface-alt')
       },
       fontFamily: {
         serif: ['"Instrument Serif"', 'Georgia', 'serif'],

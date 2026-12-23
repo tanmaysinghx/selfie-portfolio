@@ -9,17 +9,18 @@
       "client": "American International Group (AIG)",
       "title": "Systems Engineer",
       "period": "Sep 2023 to present",
-      "metric": "5,000+",
-      "metricLabel": "business users on the services I build and run",
-      "summary": "Modernising an enterprise Quote & Bind platform: moving JSF modules to Angular 17 and building the Spring Boot APIs behind them.",
+      "metric": "500+",
+      "metricLabel": "business users selecting and viewing PDF templates",
+      "summary": "Modernising an enterprise Quote & Bind platform: moved its template selection module from JSF to Angular 17 and Spring Boot 3.",
       "highlights": [
-        "Designed and built 50+ Spring Boot REST APIs with layered architecture, validation, exception handling and reusable service components.",
-        "Led the Java 11 → 17 and TomEE 8 → 10 migration, working through compatibility, configuration and deployment issues.",
-        "Secured enterprise access with Okta, OAuth2, JWT and role-based access control across the API surface.",
-        "Integrated Splunk logging and monitoring so production issues get found in minutes, not mornings.",
-        "Kept critical JSP, JSF, Servlet and EJB insurance workflows healthy while the new stack took shape."
+        "Built around 15 Spring Boot REST APIs as part of a team, covering template listing, selection and submission, after designing the API contracts together through a POC.",
+        "Extended a daily Spring Boot batch app that publishes changed policy data as XML to IBM MQ, and upgraded its MQ client to move from TLS 1.2 to TLS 1.3.",
+        "Moving Java KeyStore files out of source code and into Amazon S3, so certificate updates need fewer production deployments (in progress).",
+        "Supported the Java 11 → 17 and TomEE 8 → 10 migration: library upgrades, javax → jakarta refactoring and compatibility fixes.",
+        "Integrated Okta token-based authentication for a downstream API.",
+        "Remediate security vulnerabilities, and manage production releases and certificate updates with DevOps, QA and business teams."
       ],
-      "tags": ["Java 17", "Spring Boot", "Angular 17", "JSF", "EJB", "TomEE", "Okta", "Splunk"]
+      "tags": ["Java 17", "Spring Boot 3", "Angular 17", "JSF", "TomEE", "IBM MQ", "Okta", "AWS S3"]
     },
     {
       "company": "Infosys",
@@ -28,23 +29,23 @@
       "period": "Jul 2021 to Jul 2023",
       "metric": "Single-SPA",
       "metricLabel": "micro frontends, independently built and deployed",
-      "summary": "Migrated legacy financial application modules toward Angular and Spring Boot, cutting technical debt one module at a time.",
+      "summary": "Built features for enterprise financial applications and migrated legacy modules to Angular and Spring Boot.",
       "highlights": [
-        "Implemented a micro frontend architecture with Single-SPA so teams could ship modules independently.",
-        "Designed reusable Angular components and REST integrations for enterprise financial applications.",
-        "Built CMS-to-API integration layers that simplified configuration and data flows.",
+        "Implemented micro frontends with Single-SPA so frontend modules could be deployed independently.",
+        "Built reusable Angular components, with API integration and data mapping layers between frontend and backend services.",
         "Applied RxJS and centralised error handling for reliable frontend-to-backend communication.",
-        "Raised regression coverage with Jasmine and Karma unit tests, and supported CI/CD releases."
+        "Contributed to design discussions on API contracts, application flows and integration patterns.",
+        "Maintained and supported Java-based legacy applications in production, including debugging and CI/CD deployments."
       ],
-      "tags": ["Angular", "RxJS", "Single-SPA", "Spring Boot", "JSP", "Servlets", "Jasmine"]
+      "tags": ["Angular", "RxJS", "Single-SPA", "Spring Boot", "Java", "REST APIs", "CI/CD"]
     }
   ],
   "migrationsTitle": "Systems I’ve given a second life",
   "migrations": [
-    { "from": "JSF", "to": "Angular 21", "note": "Quote & Bind, AIG" },
-    { "from": "Java 11", "to": "Java 25", "note": "Platform upgrade" },
+    { "from": "JSF", "to": "Angular 17", "note": "Quote & Bind, AIG" },
+    { "from": "Java 11", "to": "Java 17", "note": "Platform upgrade" },
     { "from": "TomEE 8", "to": "TomEE 10", "note": "App server upgrade" },
-    { "from": "JSP + Servlets", "to": "Spring Boot", "note": "Vanguard modules" },
+    { "from": "Legacy Java", "to": "Spring Boot", "note": "Vanguard modules" },
     { "from": "Monolith UI", "to": "Micro frontends", "note": "Single-SPA" }
   ],
   "education": {

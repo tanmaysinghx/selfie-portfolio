@@ -33,14 +33,14 @@ import { StackConfig } from '../../../../core/models/portfolio.model';
         <!-- Certifications -->
         <div id="certifications" class="mt-16 scroll-mt-24">
           <h3 class="m-0 mb-5 text-[clamp(22px,2.4vw,28px)] font-medium tracking-[-0.02em]">{{ stack?.certificationsTitle }}</h3>
-          <ul class="m-0 p-0 list-none grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <ul class="m-0 p-0 list-none grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             <li
               *ngFor="let cert of stack?.certifications; let i = index"
               class="cert min-w-0 relative bg-bg-2 border border-hair p-5 pt-6 flex flex-col gap-2 transition-transform duration-300"
               [style.--tilt]="(i % 2 === 0 ? -1 : 1) * 0.8 + 'deg'">
               <span
                 class="absolute -top-3 right-4 w-12 h-12 rounded-full border-[1.5px] border-accent text-accent flex items-center justify-center font-mono text-[9px] tracking-[0.06em] uppercase rotate-[-12deg] bg-bg"
-                aria-hidden="true">{{ cert.issuer === 'AWS' ? 'AWS' : 'MSFT' }}</span>
+                aria-hidden="true">{{ badges[cert.issuer] ?? cert.issuer }}</span>
               <span class="font-mono text-[10px] tracking-[0.08em] uppercase text-muted">{{ cert.issuer }} Certified</span>
               <span class="text-[17px] font-medium leading-snug pr-10">{{ cert.name }}</span>
               <span class="text-[12px] text-muted mt-auto">{{ cert.valid }}</span>
@@ -56,5 +56,7 @@ import { StackConfig } from '../../../../core/models/portfolio.model';
   `
 })
 export class StackComponent {
+  readonly badges: Partial<Record<string, string>> = { Microsoft: 'MSFT', Anthropic: 'Claude' };
+
   @Input() stack: StackConfig | null = null;
 }

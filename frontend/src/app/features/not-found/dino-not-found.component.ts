@@ -1,15 +1,18 @@
 import { Component, DestroyRef, ElementRef, HostListener, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
 import { Title } from '@angular/platform-browser';
+import { ActivatedRoute } from '@angular/router';
 import { PageLayoutService } from '../../core/services/page-layout.service';
 import { DinoRun } from './dino-run';
 
 const BEST_KEY = 'portfolio:dino-best';
+/** Ignore input briefly after a crash, so a late jump doesn't skip the score. */
+const RESTART_DELAY_MS = 400;
 
 @Component({
   selector: 'app-dino-not-found',
   standalone: true,
   template: `
-    <main class="dino-page" aria-labelledby="dino-title">
+    <main class="dino-page" [class.standalone]="standalone" aria-labelledby="dino-title">
       <div class="dino-content">
         <div class="scoreboard" aria-label="Game score">
           <span>HI {{ format(best()) }}</span>
@@ -19,7 +22,7 @@ const BEST_KEY = 'portfolio:dino-best';
         <div #runway class="runway" role="button" tabindex="0"
           aria-label="Dinosaur game. Press Space or Enter, or tap, to start, jump, or restart. Press P to pause."
           aria-describedby="game-controls"
-          (click)="act()" (keydown.enter)="$event.preventDefault(); act()">
+          (pointerdown)="onPointerDown($event)" (click)="onClick($event)" (keydown.enter)="$event.preventDefault(); act()">
           <svg [attr.viewBox]="'0 0 ' + scene().width + ' 200'" aria-hidden="true" focusable="false">
             <g class="clouds" fill="none" stroke="currentColor" stroke-width="1.2">
               <path [attr.transform]="'translate(' + cloudX(0) + ',48)'" d="M0 12h48M8 12V8h8V3h15v5h9v4" />
@@ -61,10 +64,15 @@ const BEST_KEY = 'portfolio:dino-best';
           </svg>
         </div>
 
-        <h1 id="dino-title">This page ran away.</h1>
-        <p class="description">There’s nothing at this address. There is a dinosaur, though.</p>
-        <p id="game-controls" class="controls"><kbd>Space</kbd> to jump <span>·</span> <kbd>P</kbd> to pause <span>·</span> Tap to play</p>
-        <p class="error-code">404 · PAGE NOT FOUND</p>
+        @if (standalone) {
+          <h1 id="dino-title">Dino run.</h1>
+          <p class="description">Jump the cacti. It gets faster the longer you last.</p>
+        } @else {
+          <h1 id="dino-title">This page ran away.</h1>
+          <p class="description">There’s nothing at this address. There is a dinosaur, though.</p>
+        }
+        <p id="game-controls" class="controls"><kbd>Space</kbd> or <kbd>↑</kbd> to jump <span>·</span> <kbd>P</kbd> to pause <span>·</span> Tap to play</p>
+        @if (!standalone) { <p class="error-code">404 · PAGE NOT FOUND</p> }
         <p class="sr-only" role="status" aria-live="polite">{{ announcement() }}</p>
       </div>
     </main>
@@ -72,11 +80,12 @@ const BEST_KEY = 'portfolio:dino-best';
   styles: `
     :host { display: block; }
     .dino-page { min-height: 100dvh; padding: clamp(56px, 15vh, 150px) 24px 48px; background: var(--bg); color: var(--fg); }
+    .dino-page.standalone { min-height: 0; padding-block: clamp(32px, 9vh, 90px) 80px; }
     .dino-content { max-width: 720px; margin-inline: auto; }
     .scoreboard { display: flex; justify-content: flex-end; gap: 24px; font: 13px/1.5 var(--mono); letter-spacing: 0.12em; font-variant-numeric: tabular-nums; }
     .scoreboard span:first-child { color: var(--muted); }
     .scoreboard span:last-child { color: var(--accent-ink); }
-    .runway { width: 100%; margin-top: 10px; cursor: pointer; touch-action: manipulation; user-select: none; border-radius: 4px; -webkit-tap-highlight-color: transparent; }
+    .runway { width: 100%; margin-top: 10px; cursor: pointer; touch-action: none; user-select: none; border-radius: 4px; -webkit-tap-highlight-color: transparent; }
     .runway:focus-visible { outline: 2px dashed var(--accent); outline-offset: 6px; }
     svg { display: block; width: 100%; height: 200px; }
     .clouds { color: var(--hair-2); }
@@ -95,6 +104,9 @@ const BEST_KEY = 'portfolio:dino-best';
 export class DinoNotFoundComponent {
   private readonly layout = inject(PageLayoutService);
   private readonly destroyRef = inject(DestroyRef);
+  /** True on /play, opened from the menu; false when standing in for a missing page. */
+  readonly standalone = inject(ActivatedRoute, { optional: true })?.snapshot.data['game'] === true;
+  private crashedAt = -Infinity;
   private readonly runway = viewChild<ElementRef<HTMLElement>>('runway');
   private readonly game = new DinoRun();
   private frame: number | null = null;
@@ -111,9 +123,9 @@ export class DinoNotFoundComponent {
   });
 
   constructor() {
-    inject(Title).setTitle('Page not found · Tanmay Singh');
+    if (!this.standalone) inject(Title).setTitle('Page not found · Tanmay Singh');
     afterNextRender(() => {
-      this.layout.immersive.set(true);
+      this.layout.immersive.set(!this.standalone);
       const element = this.runway()?.nativeElement;
       if (!element) return;
       this.resize(element.getBoundingClientRect().width || 680);
@@ -136,7 +148,18 @@ export class DinoNotFoundComponent {
     return scene.width - ((scene.distance * 0.12 + 100 + offset) % (scene.width + 70));
   }
 
+  /** Jump on press. Waiting for `click` would delay every tap until the finger lifts. */
+  onPointerDown(event: PointerEvent): void {
+    if (event.button === 0) this.act();
+  }
+
+  /** Assistive technology sends a click with no pointer press; real presses were handled above. */
+  onClick(event: MouseEvent): void {
+    if (event.detail === 0) this.act();
+  }
+
   act(): void {
+    if (this.game.status === 'over' && performance.now() - this.crashedAt < RESTART_DELAY_MS) return;
     if (this.game.status === 'ready' || this.game.status === 'over') this.game.start();
     else if (this.game.status === 'paused') this.game.resume();
     else this.game.jump();
@@ -151,7 +174,9 @@ export class DinoNotFoundComponent {
   onKeydown(event: KeyboardEvent): void {
     if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
     if (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
-    if (event.code === 'Space' || event.key === ' ') {
+    // Space on a focused menu link or button belongs to that control, not the game.
+    if (event.target instanceof Element && event.target.closest('a, button, dialog, [role="dialog"]')) return;
+    if (event.code === 'Space' || event.key === ' ' || event.key === 'ArrowUp') {
       event.preventDefault();
       this.act();
     } else if (event.key.toLowerCase() === 'p' || event.key === 'Escape') {
@@ -185,6 +210,7 @@ export class DinoNotFoundComponent {
     const scene = this.game.snapshot();
     this.scene.set(scene);
     if (scene.status === 'over') {
+      this.crashedAt = performance.now();
       if (this.game.score > this.best()) {
         this.best.set(this.game.score);
         try { localStorage.setItem(BEST_KEY, String(this.game.score)); } catch { /* Storage is optional. */ }

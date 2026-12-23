@@ -10,6 +10,26 @@
   <meta property="og:description" content="Enterprise Java by day, self-hosted open source by night. Portal SSO, Hidenseek VPN, OpenCourier and more.">
   <meta property="og:image" content="/images/tanmay/portrait-scarf.webp">
   <meta name="theme-color" content="#f5f1ea">
+  <!-- Seasonal themes, repeating every year. Set before first paint, using the visitor's local date. -->
+  <script>
+    (function () {
+      var now = new Date();
+      var month = now.getMonth() + 1; // 1 = January
+      var day = now.getDate();
+      var theme, color;
+      if (month === 12 && (day === 24 || day === 25)) {
+        theme = 'christmas'; color = '#f6f5ef'; // Christmas Eve and Christmas Day
+      } else if ((month === 12 && day === 31) || (month === 1 && day === 1)) {
+        theme = 'newyear'; color = '#f3f1fa'; // New Year's Eve and New Year's Day
+      } else if (month >= 10 || month <= 2) {
+        theme = 'snow'; color = '#edf4fa'; // October to February
+      } else {
+        return; // Classic look
+      }
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="theme-color"]').content = color;
+    })();
+  </script>
   <link rel="icon" type="image/webp" href="/images/tanmay/avatar.webp">
   <link rel="alternate" type="application/rss+xml" title="Tanmay Singh" href="/rss.xml">
 

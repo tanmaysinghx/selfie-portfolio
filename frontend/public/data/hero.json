@@ -9,12 +9,12 @@
     "src": "/images/tanmay/portrait-scarf.webp",
     "alt": "Ink sketch of Tanmay Singh in sunglasses and a brown scarf"
   },
-  "introduction": "I’m Tanmay, a Java full-stack engineer. By day I take decade-old JSF, JSP and EJB systems and give them a second life with Spring Boot and Angular. After hours I build self-hosted, open-source infrastructure in Java 25.",
+  "introduction": "I’m Tanmay, a Java full-stack engineer. By day I take legacy JSF and JSP systems and give them a second life with Spring Boot and Angular. After hours I build self-hosted, open-source infrastructure in Java 25.",
   "cta": { "label": "See what I’ve built →", "href": "#open-source" },
   "secondaryCta": { "label": "Download résumé", "href": "/resume/Tanmay-Singh-Resume.pdf" },
   "stats": [
     { "value": "5+ yrs", "label": "Enterprise Java & Angular", "href": "#work" },
-    { "value": "50+", "label": "Spring Boot REST APIs shipped", "href": "#work" },
-    { "value": "4×", "label": "AWS & Azure certified", "href": "#certifications" }
+    { "value": "500+", "label": "Business users on what I’ve shipped", "href": "#work" },
+    { "value": "5×", "label": "Claude, AWS & Azure certified", "href": "#certifications" }
   ]
 }

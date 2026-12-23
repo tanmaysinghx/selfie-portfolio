@@ -1,5 +1,25 @@
 [
   {
+    "slug": "amazon-java-to-rust-aurora-dsql",
+    "title": "Why Amazon rewrote a database from the JVM to Rust",
+    "description": "Aurora DSQL started 100% on the JVM and shipped 100% in Rust. A case study of the GC pauses, the 10x rewrite, the mistake in the middle, and why Amazon still runs on Java.",
+    "date": "2026-12-23",
+    "tags": [
+      "java",
+      "rust",
+      "jvm",
+      "system-design",
+      "case-study",
+      "aws"
+    ],
+    "cover": "/posts/amazon-java-to-rust-aurora-dsql/listing-cover.svg",
+    "ogImage": "/posts/amazon-java-to-rust-aurora-dsql/cover.png",
+    "coverAlt": "An ink-drawn coffee cup and a rust-coloured crab at either end of a line, with a database between them",
+    "featured": true,
+    "draft": false,
+    "readingMinutes": 13
+  },
+  {
     "slug": "food-ready-driver-isnt",
     "title": "Your Food Is Ready. Your Delivery Partner Isn't.",
     "description": "A 15-minute meal becomes a 45-minute delivery. The system design behind kitchen predictions, dispatch timing, and the promise on your food delivery app.",
@@ -164,21 +184,6 @@
     "featured": true,
     "draft": false,
     "readingMinutes": 14
-  },
-  {
-    "slug": "hello-blog",
-    "title": "Everything this blog can do",
-    "description": "A tour of the building blocks — diagrams, charts, videos, callouts and code — written as plain Markdown.",
-    "date": "2026-10-29",
-    "tags": [
-      "meta",
-      "writing"
-    ],
-    "cover": "/images/tanmay/mountains.webp",
-    "coverAlt": "Ink sketch of a mountain range",
-    "featured": false,
-    "draft": true,
-    "readingMinutes": 1
   },
   {
     "slug": "uber-system-design",

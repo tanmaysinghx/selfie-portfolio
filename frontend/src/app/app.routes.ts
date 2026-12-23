@@ -24,6 +24,12 @@ export const routes: Routes = [
       import('./features/blog/blog-post.component').then(m => m.BlogPostComponent)
   },
   {
+    path: 'play',
+    title: 'Dino run · Tanmay Singh',
+    data: { game: true },
+    loadComponent: () => import('./features/not-found/dino-not-found.component').then(m => m.DinoNotFoundComponent)
+  },
+  {
     path: '**',
     title: 'Page not found · Tanmay Singh',
     loadComponent: () => import('./features/not-found/dino-not-found.component').then(m => m.DinoNotFoundComponent)

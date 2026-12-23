@@ -44,6 +44,14 @@ describe('Missing-page routes', () => {
     expect(harness.routeNativeElement?.tagName.toLowerCase()).toBe('app-home');
   });
 
+  it('opens the game from the menu with the site header still showing', async () => {
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/play', DinoNotFoundComponent);
+    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain('Dino run.');
+    expect(harness.routeNativeElement?.textContent).not.toContain('404');
+    expect(TestBed.inject(PageLayoutService).immersive()).toBe(false);
+  });
+
   it('uses the same game for a missing blog post', async () => {
     const harness = await RouterTestingHarness.create('/blog/not-a-real-post');
     await harness.fixture.whenStable();

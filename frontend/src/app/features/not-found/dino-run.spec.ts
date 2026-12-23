@@ -20,6 +20,28 @@ describe('Dinosaur runner', () => {
     expect(run.lift).toBeGreaterThan(0);
   });
 
+  it('remembers a jump pressed just before landing', () => {
+    const run = new DinoRun(() => 0);
+    run.start();
+    advance(run, 0.62);
+    expect(run.lift).toBeGreaterThan(0);
+    run.jump();
+    advance(run, 0.2);
+    expect(run.lift).toBeGreaterThan(40);
+  });
+
+  it('keeps a lower top speed on a narrow track', () => {
+    const [phone, desktop] = [350, 720].map(width => {
+      const run = new DinoRun(() => 0);
+      run.resize(width);
+      run.start();
+      run.distance = 100_000;
+      run.advance(0.05);
+      return run.distance - 100_000;
+    });
+    expect(phone).toBeLessThan(desktop * 0.8);
+  });
+
   it('can clear a cactus, but ends the run on a ground collision', () => {
     const airborne = new DinoRun(() => 0);
     airborne.start(); advance(airborne, 0.2);

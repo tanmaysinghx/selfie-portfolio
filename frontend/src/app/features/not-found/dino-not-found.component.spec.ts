@@ -26,6 +26,23 @@ describe('Dinosaur page controls', () => {
     expect(component.scene().status).toBe('running');
   });
 
+  it('jumps on press, once per tap, and leaves focused controls alone', async () => {
+    const fixture = TestBed.createComponent(DinoNotFoundComponent);
+    await fixture.whenStable();
+    const act = vi.spyOn(fixture.componentInstance, 'act');
+    const runway: HTMLElement = fixture.nativeElement.querySelector('[role="button"]');
+    runway.dispatchEvent(new MouseEvent('pointerdown', { button: 0, bubbles: true }));
+    runway.dispatchEvent(new MouseEvent('click', { detail: 1, bubbles: true }));
+    expect(act).toHaveBeenCalledTimes(1);
+
+    const button = document.body.appendChild(document.createElement('button'));
+    const space = new KeyboardEvent('keydown', { code: 'Space', key: ' ', bubbles: true, cancelable: true });
+    button.dispatchEvent(space);
+    button.remove();
+    expect(space.defaultPrevented).toBe(false);
+    expect(act).toHaveBeenCalledTimes(1);
+  });
+
   it('supports tap, pauses on focus loss, and cleans up when leaving', async () => {
     const fixture = TestBed.createComponent(DinoNotFoundComponent);
     await fixture.whenStable();

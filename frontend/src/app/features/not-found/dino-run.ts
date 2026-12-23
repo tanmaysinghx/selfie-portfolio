@@ -7,6 +7,9 @@ export interface Cactus {
   height: number;
 }
 
+/** A jump pressed this long before landing still counts, in seconds. */
+const JUMP_BUFFER = 0.12;
+
 /** Small, time-based game model; rendering and input stay in the component. */
 export class DinoRun {
   readonly ground = 164;
@@ -18,6 +21,7 @@ export class DinoRun {
   distance = 0;
   obstacles: Cactus[] = [];
   private velocity = 0;
+  private jumpBuffer = 0;
   private spawnIn = 0.8;
   private nextId = 0;
 
@@ -34,13 +38,16 @@ export class DinoRun {
     this.distance = 0;
     this.lift = 0;
     this.velocity = 0;
+    this.jumpBuffer = 0;
     this.obstacles = [];
     this.spawnIn = 0.8;
     this.jump();
   }
 
   jump(): void {
-    if (this.status === 'running' && this.lift === 0) this.velocity = 640;
+    if (this.status !== 'running') return;
+    if (this.lift === 0) this.velocity = 640;
+    else this.jumpBuffer = JUMP_BUFFER;
   }
 
   pause(): void {
@@ -55,12 +62,18 @@ export class DinoRun {
     if (this.status !== 'running' || !Number.isFinite(elapsed) || elapsed <= 0) return;
     // Bound the catch-up after a slow frame so a cactus cannot skip through the player.
     const dt = Math.min(elapsed, 0.05);
-    const speed = Math.min(480, 270 + this.distance / 160);
+    // A narrow track shows each cactus later, so its top speed is lower.
+    const topSpeed = Math.min(480, Math.max(290, this.width * 1.05));
+    const speed = Math.min(topSpeed, 270 + this.distance / 160);
+    this.jumpBuffer = Math.max(0, this.jumpBuffer - dt);
     this.distance += speed * dt;
     if (this.lift > 0 || this.velocity > 0) {
       this.lift = Math.max(0, this.lift + this.velocity * dt - 925 * dt * dt);
       this.velocity -= 1850 * dt;
-      if (this.lift === 0) this.velocity = 0;
+      if (this.lift === 0) {
+        this.velocity = this.jumpBuffer > 0 ? 640 : 0;
+        this.jumpBuffer = 0;
+      }
     }
     for (const cactus of this.obstacles) cactus.x -= speed * dt;
     this.obstacles = this.obstacles.filter(cactus => cactus.x + cactus.width > 0);
