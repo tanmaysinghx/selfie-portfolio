@@ -1,5 +1,5 @@
 // Runs after `ng build`. The site renders in the browser, so on its own every URL serves the same
-// empty index.html. This writes static HTML for /blog and each post (real <title>, description,
+// empty index.html. This writes static HTML for the home page, /blog and each post (real <title>, description,
 // canonical, Open Graph, JSON-LD and the full article text) plus sitemap.xml, robots.txt and rss.xml,
 // so search engines and link previews see the content without running JavaScript.
 import { mkdir, readFile, writeFile, access } from 'node:fs/promises';
@@ -51,11 +51,99 @@ function withHead(template, { title, description, url, image, type, extra = '' }
 
 /** Content inside <app-root> is what crawlers read; Angular replaces it as soon as the app boots. */
 function withBody(template, html) {
-  return template.replace(/<app-root>[\s\S]*?<\/app-root>/, `<app-root>${html}</app-root>`);
+  return template.replace(/<app-root>[\s\S]*?<\/app-root>/, () => `<app-root>${html}</app-root>`);
 }
 
 function jsonLd(data) {
   return `\n  <script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+}
+
+/** Home page: the portfolio as plain HTML, plus Person data so Google can tie the name to this site. */
+async function writeHome(template, posts) {
+  const data = async name => JSON.parse(await readFile(join(DIST, 'data', `${name}.json`), 'utf8'));
+  const [profile, hero, work, oss, stack] = await Promise.all(
+    ['profile', 'hero', 'work', 'open-source', 'stack'].map(data)
+  );
+  const e = escapeHtml;
+  const projects = [oss.hub, ...oss.satellites, ...oss.libraries];
+
+  const structured = jsonLd({
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: AUTHOR, publisher: { '@id': `${SITE}/#person` } },
+      {
+        '@type': 'ProfilePage',
+        '@id': `${SITE}/#profile`,
+        url: `${SITE}/`,
+        isPartOf: { '@id': `${SITE}/#website` },
+        mainEntity: { '@id': `${SITE}/#person` }
+      },
+      {
+        '@type': 'Person',
+        '@id': `${SITE}/#person`,
+        name: profile.name,
+        url: `${SITE}/`,
+        image: SITE + DEFAULT_IMAGE,
+        jobTitle: profile.role,
+        description: hero.introduction,
+        worksFor: { '@type': 'Organization', name: work.roles[0].company },
+        alumniOf: { '@type': 'CollegeOrUniversity', name: work.education.school },
+        homeLocation: { '@type': 'Place', name: profile.location },
+        knowsAbout: stack.groups.slice(0, 4).flatMap(g => g.items),
+        sameAs: profile.socials.map(s => s.url)
+      }
+    ]
+  });
+
+  const html = `
+<main class="container">
+  <h1>Tanmay Singh, Java full-stack developer</h1>
+  <p>${e(profile.role)} · ${e(profile.location)}</p>
+  <p>${e(hero.introduction)}</p>
+  <p>${e(hero.status)}</p>
+  <p>${profile.socials.map(s => `<a href="${e(s.url)}" rel="me">${e(s.name)}</a>`).join(' · ')} · <a href="${e(profile.resume)}">Résumé</a> · <a href="/blog">Blog</a></p>
+  <h2>Experience</h2>${work.roles
+    .map(r => `
+  <h3>${e(r.title)}, ${e(r.company)} (${e(r.client)})</h3>
+  <p>${e(r.period)}. ${e(r.summary)}</p>
+  <ul>${r.highlights.map(h => `<li>${e(h)}</li>`).join('')}</ul>`)
+    .join('')}
+  <h2>Open source</h2>
+  <ul>${projects.map(p => `<li><a href="${e(p.href)}">${e(p.name)}</a>: ${e(p.description)}</li>`).join('')}</ul>
+  <h2>Skills</h2>
+  <ul>${stack.groups.map(g => `<li>${e(g.label)}: ${e(g.items.join(', '))}</li>`).join('')}</ul>
+  <h2>Writing</h2>
+  <ul>${posts.map(p => `<li><a href="/blog/${p.slug}">${e(p.title)}</a></li>`).join('')}</ul>
+</main>`;
+
+  const head = template
+    .replace('<meta property="og:image" content="/', `<meta property="og:image" content="${SITE}/`)
+    .replace('</head>', () => `  <link rel="canonical" href="${SITE}/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="${AUTHOR}">
+  <meta property="og:url" content="${SITE}/">
+  <meta name="twitter:card" content="summary_large_image">${structured}
+</head>`);
+  await writeFile(join(DIST, 'index.html'), withBody(head, html));
+}
+
+/**
+ * App-only routes get their own copy of the app shell, so opening them directly works.
+ * Vercel serves 404.html, with a real 404 status, for every other unknown URL.
+ */
+async function writeAppPages(template) {
+  const noindex = '\n  <meta name="robots" content="noindex">';
+  const pages = [
+    { file: 'sudoku', title: `Sudoku · ${AUTHOR}`, description: `Play Sudoku in the browser, built by ${AUTHOR}.` },
+    { file: 'play', title: `Dino run · ${AUTHOR}`, description: `Play a dinosaur running game in the browser, built by ${AUTHOR}.` },
+    { file: 'admin', title: `Analytics · ${AUTHOR}`, description: 'Private page.', extra: noindex },
+    { file: '404', title: `Page not found · ${AUTHOR}`, description: 'This page could not be found.', extra: noindex }
+  ];
+  for (const { file, title, description, extra } of pages) {
+    let html = withHead(template, { title, description, url: `${SITE}/${file}`, image: SITE + DEFAULT_IMAGE, type: 'website', extra });
+    if (file === '404') html = html.replace(/\s*<link rel="canonical"[^>]*>/, '').replace(/\s*<meta property="og:url"[^>]*>/, '');
+    await writeFile(join(DIST, `${file}.html`), html);
+  }
 }
 
 async function main() {
@@ -112,7 +200,7 @@ async function main() {
 
   // /blog listing: links to every post so crawlers can discover them.
   const listHead = withHead(template, {
-    title: AUTHOR,
+    title: `Java & System Design Blog · ${AUTHOR}`,
     description: `Writing by ${AUTHOR} on Java, Spring, Angular, system design and self-hosting.`,
     url: `${SITE}/blog`,
     image: SITE + DEFAULT_IMAGE,
@@ -136,13 +224,8 @@ async function main() {
 </main>`;
   await writeFile(join(DIST, 'blog.html'), withBody(listHead, list));
 
-  // Home page: same title as before, plus a canonical URL and absolute share image.
-  await writeFile(
-    join(DIST, 'index.html'),
-    template
-      .replace('<meta property="og:image" content="/', `<meta property="og:image" content="${SITE}/`)
-      .replace('</head>', `  <link rel="canonical" href="${SITE}/">\n  <meta property="og:url" content="${SITE}/">\n  <meta name="twitter:card" content="summary_large_image">\n</head>`)
-  );
+  await writeHome(template, posts);
+  await writeAppPages(template);
 
   const latest = posts.reduce((max, p) => ((p.updated ?? p.date) > max ? p.updated ?? p.date : max), '');
   const urls = [

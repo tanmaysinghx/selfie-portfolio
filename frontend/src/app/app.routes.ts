@@ -9,12 +9,12 @@ export const routes: Routes = [
   },
   {
     path: '',
-    title: 'Tanmay Singh',
+    title: 'Tanmay Singh | Java Full-Stack Developer & Engineer',
     component: HomeComponent
   },
   {
     path: 'blog',
-    title: 'Tanmay Singh',
+    title: 'Java & System Design Blog · Tanmay Singh',
     loadComponent: () =>
       import('./features/blog/blog-list.component').then(m => m.BlogListComponent)
   },
