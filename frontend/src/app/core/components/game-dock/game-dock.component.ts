@@ -13,7 +13,7 @@ import { GAMES } from './games';
     @if (visible()) {
       <nav class="dock" aria-label="Games">
         @for (game of games; track game.href) {
-          <a class="game" [routerLink]="game.href" [attr.aria-label]="'Play ' + game.name">
+          <a class="game" [class.flat]="!game.ground" [routerLink]="game.href" [attr.aria-label]="'Play ' + game.name">
             <span class="bubble" aria-hidden="true">{{ game.invite }}</span>
             <svg [attr.viewBox]="'0 0 ' + game.size[0] + ' ' + game.size[1]" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
               <path [attr.d]="game.body" />
@@ -22,7 +22,7 @@ import { GAMES } from './games';
               @if (game.eye) { <path class="eye" [attr.d]="game.eye" fill="var(--bg)" /> }
               @if (game.detail) { <path [attr.d]="game.detail" fill="var(--bg)" /> }
             </svg>
-            <span class="ground" aria-hidden="true"></span>
+            @if (game.ground) { <span class="ground" aria-hidden="true"></span> }
           </a>
         }
       </nav>
@@ -38,10 +38,12 @@ import { GAMES } from './games';
     .game:hover, .game:focus-visible { color: var(--accent); border-color: var(--accent); }
     .game:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     svg { width: 30px; height: 32px; margin-top: -4px; animation: idle-hop 7s ease-out infinite; }
+    .flat svg { width: 26px; height: 26px; margin-top: 0; animation-delay: 3s; }
     .frame-b { visibility: hidden; }
     .eye { transform-box: fill-box; transform-origin: center; animation: blink 4.5s infinite; }
     .ground { position: absolute; left: 13px; right: 13px; bottom: 12px; height: 2px; background: repeating-linear-gradient(90deg, currentColor 0 7px, transparent 7px 11px); opacity: 0.45; }
 
+    .flat:is(:hover, :focus-visible) :is(.frame-a, .frame-b) { animation-duration: 0.7s !important; }
     .game:hover svg, .game:focus-visible svg { animation: none; }
     .game:is(:hover, :focus-visible) .frame-a { animation: step-a 0.24s steps(1) infinite; }
     .game:is(:hover, :focus-visible) .frame-b { animation: step-b 0.24s steps(1) infinite; }
@@ -59,7 +61,7 @@ import { GAMES } from './games';
     @keyframes step-a { 0% { visibility: visible; } 50% { visibility: hidden; } }
     @keyframes step-b { 0% { visibility: hidden; } 50% { visibility: visible; } }
     @keyframes run { to { background-position-x: -11px; } }
-    @media (max-width: 639px) { .dock { right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); } .game { width: 52px; height: 52px; } svg { width: 26px; height: 28px; } .ground { bottom: 10px; } }
+    @media (max-width: 639px) { .dock { right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); } .game { width: 52px; height: 52px; } svg { width: 26px; height: 28px; } .flat svg { width: 23px; height: 23px; } .ground { bottom: 10px; } }
     @media (prefers-reduced-motion: reduce) { svg, .eye, .game .frame-a, .game .frame-b, .game .ground { animation: none !important; } }
     @media print { .dock { display: none; } }
   `

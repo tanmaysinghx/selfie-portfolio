@@ -19,7 +19,7 @@ describe('Game dock', () => {
     };
     for (const url of ['/', '/#work', '/blog']) expect(await links(url)).toHaveLength(GAMES.length);
     expect((await links('/'))[0].getAttribute('aria-label')).toBe('Play Dino run');
-    for (const url of ['/play', '/blog/some-post', '/admin']) expect(await links(url)).toHaveLength(0);
+    for (const url of ['/play', '/sudoku', '/blog/some-post', '/admin']) expect(await links(url)).toHaveLength(0);
   });
 
   it('only lists games that have a route', () => {

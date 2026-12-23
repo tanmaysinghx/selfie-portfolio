@@ -30,6 +30,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/not-found/dino-not-found.component').then(m => m.DinoNotFoundComponent)
   },
   {
+    path: 'sudoku',
+    title: 'Sudoku · Tanmay Singh',
+    loadComponent: () => import('./features/sudoku/sudoku.component').then(m => m.SudokuComponent)
+  },
+  {
     path: '**',
     title: 'Page not found · Tanmay Singh',
     loadComponent: () => import('./features/not-found/dino-not-found.component').then(m => m.DinoNotFoundComponent)
